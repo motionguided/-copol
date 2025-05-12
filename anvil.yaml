@@ -46,15 +46,15 @@ dependencies:
 - dep_id: dep_gqlhr7sei7ys7
   resolution_hints: {app_id: 4UK6WHQ6UX7AKELK, name: Material 3 Theme 2.0, package_name: Material_3_Theme_2_0}
   version: {version_tag: v1.2.3}
-metadata: {description: 'For information on how to use this template, see our guide here: https://anvil.works/learn/tutorials/using-saas-template'}
-name: SaaS Template
+metadata: {description: Inspired by COBOL., title: COmmon Publish-Oriented Language.}
+name: COPOL
 native_deps: null
-package_name: SaaS_Template
+package_name: _COPOL
 renamed: true
 runtime_options:
   client_version: '3'
   legacy_features: {}
-  server_spec: {base: python310-standard}
+  server_spec: {base: python310-machine-learning}
   server_version: python3-sandbox
   version: 3
 secrets:
