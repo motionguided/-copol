@@ -1,6 +1,19 @@
 allow_embedding: false
 correct_dependency_ids: {dep_gqlhr7sei7ys7: 4UK6WHQ6UX7AKELK}
 db_schema:
+  _cursor_chats:
+    client: none
+    columns: []
+    server: full
+    title: _cursor_chats
+  _features:
+    client: none
+    columns:
+    - admin_ui: {order: 0, width: 200}
+      name: '?'
+      type: string
+    server: full
+    title: _features
   users:
     client: none
     columns:

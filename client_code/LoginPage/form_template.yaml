@@ -7,7 +7,13 @@ components:
   - components:
     - layout_properties: {slot: card-content-container-slot}
       name: title
-      properties: {align: center, font_size: 26, scale: medium, text: 'Add your company name, tagline and/or logo here.'}
+      properties:
+        align: center
+        font_size: 26
+        scale: medium
+        text: |-
+          Virtual Machines
+          and/or logo here.
       type: form:dep_gqlhr7sei7ys7:_Components.Text
     - event_bindings: {click: login_button_click}
       layout_properties: {slot: card-content-container-slot}
