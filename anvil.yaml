@@ -14,6 +14,14 @@ db_schema:
       type: string
     server: full
     title: _features
+  _todo:
+    client: none
+    columns:
+    - admin_ui: {order: 0, width: 377}
+      name: Column1
+      type: string
+    server: full
+    title: _todo
   files:
     client: none
     columns:
