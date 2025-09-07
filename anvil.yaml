@@ -80,7 +80,7 @@ db_schema:
 dependencies:
 - dep_id: dep_gqlhr7sei7ys7
   resolution_hints: {app_id: 4UK6WHQ6UX7AKELK, name: Material 3 Theme 2.0, package_name: Material_3_Theme_2_0}
-  version: {version_tag: v1.2.3}
+  version: {version_tag: v1.2.6}
 metadata: {description: Virtual Machines., title: COmmon People-Oriented Language.}
 name: copol
 native_deps: null
