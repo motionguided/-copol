@@ -17,7 +17,7 @@ db_schema:
   _todo:
     client: none
     columns:
-    - admin_ui: {order: 0, width: 377}
+    - admin_ui: {order: 0, width: 624}
       name: Column1
       type: string
     server: full
