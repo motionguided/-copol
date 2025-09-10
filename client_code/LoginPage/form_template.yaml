@@ -15,6 +15,11 @@ components:
           margin: ['10', null, null, null]
         text: Login
       type: form:dep_gqlhr7sei7ys7:_Components.Button
+    - event_bindings: {click: button_1_click}
+      layout_properties: {slot: card-content-container-slot}
+      name: button_1
+      properties: {align: center, text: Help}
+      type: form:dep_gqlhr7sei7ys7:_Components.Button
     layout_properties: {slot: card-content-slot}
     name: card_content_container_2
     properties:

@@ -30,3 +30,7 @@ class LoginPage(LoginPageTemplate):
     # TEMPLATE EXPLANATION ONLY - DELETE THIS ELSE BRANCH WHEN YOU'RE READY
     else:
       Notification("Here's your SaaS app's login page. To start click login and then signup for an account.", title="Template Explanation", timeout=None, style="warning").show()
+
+  def button_1_click(self, **event_args):
+    """This method is called when the component is clicked."""
+    open_form('_C.Help')
