@@ -1,0 +1,630 @@
+<div class="roadmap-features">
+  <div class="breadcrumb-nav">
+    <a href="index.html">🏠 Home</a> > Roadmap & Features
+  </div>
+  
+  <div class="page-nav">
+    <a href="quick-reference.html" class="nav-btn">← Quick Reference</a>
+    <a href="index.html" class="nav-btn">Back to Home →</a>
+  </div>
+  
+  <h1>Roadmap & Future Features</h1>
+  
+  <div class="overview">
+    <h2>📋 Overview</h2>
+    <p>This document captures future ideas, features, and integrations for the JavaScript Libraries Integration Strategy. It serves as a living document for documenting concepts and potential implementations.</p>
+  </div>
+  
+  <div class="copol-language">
+    <h2>🏛️ COPOL Language Foundation</h2>
+    
+    <h3>Concept Overview</h3>
+    <p><strong>COPOL</strong> (COmmon People-Oriented Language) is a COBOL-inspired abstraction layer over Anvil, making programming accessible and fun. Just as Anvil abstracts web programming with Python, COPOL abstracts Anvil with COBOL syntax.</p>
+    
+    <h3>Core Philosophy</h3>
+    <ul>
+      <li>✅ <strong>Human-Readable</strong> - COBOL programs should be readable by an 8-year-old</li>
+      <li>✅ <strong>Valid COBOL</strong> - Not pseudo-code or dialect, but actual COBOL syntax</li>
+      <li>✅ <strong>Virtual Environment</strong> - Virtual copybooks, punch cards, and mainframes</li>
+      <li>✅ <strong>Framework Approach</strong> - Creating tools, not a compiler</li>
+      <li>✅ <strong>Fun and Expressive</strong> - Making COBOL beautiful and useful</li>
+    </ul>
+    
+    <h3>COPOL Machine Example</h3>
+    <p>Here's how an Anvil form becomes a COPOL machine using Object-Oriented COBOL:</p>
+    <pre><code>IDENTIFICATION DIVISION.
+PROGRAM-ID. HundredDoorsMachine.
+
+CLASS-ID. Machine.
+    DATA DIVISION.
+    WORKING-STORAGE SECTION.
+    01 DoorCount           PIC 9(3) VALUE 100.
+    01 CurrentDoor         PIC 9(3).
+    01 DoorStatus          PIC X(5).
+    
+    PROCEDURE DIVISION.
+    METHOD-ID. RunProgram.
+        PERFORM VARYING CurrentDoor FROM 1 BY 1
+            UNTIL CurrentDoor > DoorCount
+            IF CurrentDoor IS NUMERIC AND
+               CurrentDoor DIVIDED BY CurrentDoor GIVES 0
+                MOVE "OPEN" TO DoorStatus
+            ELSE
+                MOVE "CLOSED" TO DoorStatus
+            END-IF
+            DISPLAY "Door " CurrentDoor " is " DoorStatus
+        END-PERFORM
+    END METHOD RunProgram.
+END CLASS Machine.</code></pre>
+    
+    <h3>COPOL Data Structure Format</h3>
+    <p>Each Anvil form becomes a COPOL machine object with:</p>
+    <ul>
+      <li><strong>Machine Class</strong> - Object-Oriented COBOL class definition</li>
+      <li><strong>Data Division</strong> - Form fields and variables</li>
+      <li><strong>Procedure Division</strong> - Form logic and event handlers</li>
+      <li><strong>Working Storage</strong> - Temporary variables and state</li>
+    </ul>
+  </div>
+  
+  <div class="copol-architecture">
+    <h2>🏗️ COPOL Machine Architecture</h2>
+    
+    <h3>Anvil Form → COPOL Machine Mapping</h3>
+    <p>Every Anvil form represents a virtual COPOL machine:</p>
+    <ul>
+      <li><strong>Form YAML</strong> = COPYBOOK (source code)</li>
+      <li><strong>Form Components</strong> = Machine Data Division</li>
+      <li><strong>Event Handlers</strong> = Machine Procedure Division</li>
+      <li><strong>Form State</strong> = Machine Working Storage</li>
+    </ul>
+    
+    <h3>Virtual Environment Concepts</h3>
+    <div class="virtual-concepts">
+      <h4>Virtual COPYBOOK</h4>
+      <p>Anvil form YAML files serve as virtual COPYBOOKs - the source code for COPOL programs. Each form is a self-contained program unit.</p>
+      
+      <h4>Virtual Punch Cards</h4>
+      <p>Individual lines of COBOL code could be stored as database rows (one row = one punch card), displayed in repeating panels with templates.</p>
+      
+      <h4>Virtual Mainframe</h4>
+      <p>Anvil's server-side Python execution becomes the virtual mainframe that runs COPOL programs.</p>
+    </div>
+    
+    <h3>COPOL Development Environment</h3>
+    <ul>
+      <li><strong>Anvil Designer</strong> - Visual "text editor" for COPOL programs</li>
+      <li><strong>Form Templates</strong> - Pre-built COPOL machine templates</li>
+      <li><strong>COBOL Syntax Highlighting</strong> - Beautiful display of COBOL code</li>
+      <li><strong>Python Backend</strong> - Actual execution engine</li>
+      <li><strong>Database Storage</strong> - COBOL code as structured data</li>
+    </ul>
+  </div>
+  
+  <div class="copol-comfyui-integration">
+    <h2>🎨 COPOL + ComfyUI Integration</h2>
+    
+    <h3>Concept: ComfyUI as Visual COPOL Editor</h3>
+    <p>Use ComfyUI's node system to visually represent COPOL programs, where each node is an Anvil form (COPOL machine).</p>
+    
+    <h3>Node-in-Node Architecture</h3>
+    <p>Like Python packages with sub-packages, COPOL machines can contain sub-machines:</p>
+    <ul>
+      <li><strong>Parent Node</strong> - Main COPOL machine (Anvil form)</li>
+      <li><strong>Child Nodes</strong> - Sub-machines (nested forms/folders)</li>
+      <li><strong>Tree Structure</strong> - Hierarchical machine organization</li>
+    </ul>
+    
+    <h3>AI Translation System</h3>
+    <div class="translation-examples">
+      <h4>Anvil → ComfyUI Conversion</h4>
+      <pre><code># AI Prompt Example:
+"Convert the folders and files in client_code into a compliant ComfyUI workflow JSON file"
+
+# Result: Each Anvil form becomes a ComfyUI node
+{
+  "nodes": [
+    {
+      "id": 1,
+      "type": "HundredDoorsMachine",
+      "pos": [100, 100],
+      "size": {"0": 200, "1": 150},
+      "anvil_form": "_100_doors",
+      "cobol_source": "IDENTIFICATION DIVISION..."
+    }
+  ]
+}</code></pre>
+      
+      <h4>ComfyUI → Anvil Conversion</h4>
+      <p>AI can also generate Anvil forms from ComfyUI workflow definitions, creating COPOL machines from visual designs.</p>
+    </div>
+    
+    <h3>Turn.js Integration</h3>
+    <p>Use Turn.js to create a book-like interface where:</p>
+    <ul>
+      <li><strong>Each Page</strong> = One COPOL machine (Anvil form)</li>
+      <li><strong>Page Headers</strong> = Machine inputs</li>
+      <li><strong>Page Footers</strong> = Machine outputs</li>
+      <li><strong>Page References</strong> = "See page X for output"</li>
+    </ul>
+  </div>
+  
+  <div class="copol-api-extensions">
+    <h2>🔌 COPOL API Extensions</h2>
+    
+    <h3>Anvil API → COBOL Syntax</h3>
+    <p>Wrap Anvil's Python API with COBOL syntax:</p>
+    <pre><code># Anvil Python API
+anvil.alert("Hello World")
+anvil.server.call('my_function', param1, param2)
+
+# COPOL COBOL Syntax
+DISPLAY "Hello World" UPON CONSOLE
+CALL "my_function" USING param1 param2</code></pre>
+    
+    <h3>JavaScript Libraries → COBOL Wrappers</h3>
+    <p>Extend the JavaScript libraries integration with COBOL syntax:</p>
+    <pre><code># Three.js COBOL Wrapper
+INVOKE ThreeJS "CREATE_SCENE" USING SceneWidth SceneHeight
+INVOKE ThreeJS "ADD_CUBE" USING CubeSize CubeColor
+INVOKE ThreeJS "RENDER_SCENE"</code></pre>
+    
+    <h3>Domain-Specific Language</h3>
+    <p>COPOL becomes a domain-specific language using COBOL syntax for:</p>
+    <ul>
+      <li><strong>Web Development</strong> - Anvil form creation</li>
+      <li><strong>3D Graphics</strong> - Three.js integration</li>
+      <li><strong>Game Development</strong> - Phaser.js integration</li>
+      <li><strong>Data Visualization</strong> - Chart.js integration</li>
+      <li><strong>Animation</strong> - GSAP integration</li>
+    </ul>
+  </div>
+  
+  <div class="copol-implementation-phases">
+    <h2>📅 COPOL Implementation Phases</h2>
+    
+    <h3>Phase 0: Current JavaScript Libraries Integration (NOW)</h3>
+    <ul>
+      <li>✅ <strong>GSAP Integration</strong> - Working GSAP animations in Anvil forms</li>
+      <li>✅ <strong>Data Files Storage</strong> - JavaScript libraries stored in Anvil Data Files</li>
+      <li>✅ <strong>Python Wrapper Functions</strong> - AI-accessible proxy functions in server_code</li>
+      <li>✅ <strong>Library Manager</strong> - Central system for managing multiple JS libraries</li>
+      <li>✅ <strong>Monorepo Architecture</strong> - Single repo structure for 3-10 libraries</li>
+    </ul>
+    <p><em>This is what we're implementing RIGHT NOW. See <a href="implementation-guide.html">Implementation Guide</a> for details.</em></p>
+    
+    <h3>Phase 1: COPOL Foundation (FUTURE)</h3>
+    <ul>
+      <li>⏳ Define COPOL machine structure</li>
+      <li>⏳ Create COBOL syntax templates</li>
+      <li>⏳ Build Anvil form → COBOL mapping</li>
+      <li>⏳ Implement virtual environment concepts</li>
+    </ul>
+    
+    <h3>Phase 2: Visual Representation (FUTURE)</h3>
+    <ul>
+      <li>⏳ Create ComfyUI custom nodes for COPOL</li>
+      <li>⏳ Build Anvil → ComfyUI translation system</li>
+      <li>⏳ Implement node-in-node architecture</li>
+      <li>⏳ Add Turn.js book interface</li>
+    </ul>
+    
+    <h3>Phase 3: API Extensions (FUTURE)</h3>
+    <ul>
+      <li>⏳ Wrap Anvil API with COBOL syntax</li>
+      <li>⏳ Create JavaScript library COBOL wrappers</li>
+      <li>⏳ Build domain-specific language features</li>
+      <li>⏳ Implement COBOL framework tools</li>
+    </ul>
+    
+    <h3>Phase 4: Advanced Features (FUTURE)</h3>
+    <ul>
+      <li>⏳ AI-powered COBOL code generation</li>
+      <li>⏳ Visual COPOL program editor</li>
+      <li>⏳ COBOL syntax validation</li>
+      <li>⏳ Interactive COPOL tutorials</li>
+    </ul>
+  </div>
+  
+  <div class="copol-examples">
+    <h2>💡 COPOL Examples</h2>
+    
+    <h3>100 Doors Program (Current Implementation)</h3>
+    <p>Your existing 100 doors program demonstrates the COPOL concept perfectly:</p>
+    <ul>
+      <li>✅ <strong>COBOL Source</strong> - Beautifully displayed with syntax highlighting</li>
+      <li>✅ <strong>Python Execution</strong> - Actual logic runs in Python</li>
+      <li>✅ <strong>Anvil Form</strong> - Serves as the COPOL machine</li>
+      <li>✅ <strong>Human Readable</strong> - COBOL code is clear and understandable</li>
+    </ul>
+    
+    <h3>Rosetta Code Integration</h3>
+    <p>Convert Rosetta Code problems into COPOL programs:</p>
+    <ul>
+      <li><strong>99 Bottles of Beer</strong> - Create "99BottlesMachine" form</li>
+      <li><strong>FizzBuzz</strong> - Create "FizzBuzzMachine" form</li>
+      <li><strong>Fibonacci</strong> - Create "FibonacciMachine" form</li>
+      <li><strong>Sorting Algorithms</strong> - Create various sorting machines</li>
+    </ul>
+    
+    <h3>Form Validation Example</h3>
+    <p>Convert Anvil's form validation into COPOL:</p>
+    <pre><code>IDENTIFICATION DIVISION.
+PROGRAM-ID. FormValidationMachine.
+
+DATA DIVISION.
+WORKING-STORAGE SECTION.
+01 UserName        PIC X(50).
+01 UserEmail       PIC X(100).
+01 ValidationResult PIC X(10).
+
+PROCEDURE DIVISION.
+    ACCEPT UserName FROM CONSOLE
+    ACCEPT UserEmail FROM CONSOLE
+    
+    IF UserName IS NOT EQUAL TO SPACES AND
+       UserEmail CONTAINS "@"
+        MOVE "VALID" TO ValidationResult
+    ELSE
+        MOVE "INVALID" TO ValidationResult
+    END-IF
+    
+    DISPLAY "Form validation result: " ValidationResult
+    STOP RUN.</code></pre>
+  </div>
+  
+  <div class="copol-technical-considerations">
+    <h2>🔧 Technical Considerations</h2>
+    
+    <h3>COBOL Schema Definition</h3>
+    <p>Create XML XSD or JSON schema for COBOL to define:</p>
+    <ul>
+      <li><strong>Syntax Rules</strong> - Valid COBOL structure</li>
+      <li><strong>Data Types</strong> - PIC clauses and data formats</li>
+      <li><strong>Procedure Division</strong> - Valid statements and operations</li>
+      <li><strong>Object-Oriented Extensions</strong> - Classes and methods</li>
+    </ul>
+    
+    <h3>Database Storage</h3>
+    <p>Store COBOL programs as structured data:</p>
+    <ul>
+      <li><strong>One Row = One Line</strong> - Each COBOL line as database row</li>
+      <li><strong>Repeating Panels</strong> - Display COBOL code in Anvil forms</li>
+      <li><strong>Template System</strong> - Reusable COBOL code templates</li>
+      <li><strong>Version Control</strong> - Track changes to COPOL programs</li>
+    </ul>
+    
+    <h3>Execution Model</h3>
+    <p>COPOL programs execute through:</p>
+    <ul>
+      <li><strong>Python Backend</strong> - Actual execution engine</li>
+      <li><strong>Event Handlers</strong> - Button clicks trigger COBOL logic</li>
+      <li><strong>Request Animation Frame</strong> - JavaScript timing for UI updates</li>
+      <li><strong>Proxy Functions</strong> - Central event handling system</li>
+    </ul>
+  </div>
+  
+  <div class="comfyui-integration">
+    <h2>🎨 ComfyUI Integration - Workflow Editor</h2>
+    
+    <h3>Concept Overview</h3>
+    <p>Use ComfyUI's JSON schema system as a single source of truth for an Anvil app that serves as a ComfyUI workflow editor. Create custom "Anvil nodes" for non-ComfyUI functionality while maintaining workflow compatibility.</p>
+    
+    <h3>Key Benefits</h3>
+    <ul>
+      <li>✅ <strong>Single source of truth</strong> - ComfyUI JSON schema</li>
+      <li>✅ <strong>Workflow compatibility</strong> - Doesn't break ComfyUI execution</li>
+      <li>✅ <strong>Rich documentation</strong> - Embedded in workflow</li>
+      <li>✅ <strong>Anvil integration</strong> - Custom nodes for Anvil functionality</li>
+      <li>✅ <strong>Extensible</strong> - Easy to add new node types</li>
+    </ul>
+    
+    <h3>Architecture</h3>
+    <pre><code>ComfyUI Workflow JSON
+        ↓
+Anvil App (reads schema)
+        ↓
+Custom Anvil Nodes (non-executable)
+        ↓
+Documentation/Notes embedded in workflow</code></pre>
+    
+    <h3>Custom Anvil Nodes</h3>
+    <div class="node-examples">
+      <h4>1. Comment/Note Nodes</h4>
+      <pre><code># Example: Anvil Comment Node
+class AnvilCommentNode:
+    @classmethod
+    def INPUT_TYPES(cls):
+        return {
+            "required": {},
+            "optional": {
+                "text": ("STRING", {"multiline": True, "default": "Add your comment here..."}),
+                "color": (["blue", "green", "red", "yellow"], {"default": "blue"}),
+            }
+        }
+    
+    RETURN_TYPES = ()
+    RETURN_NAMES = ()
+    FUNCTION = "do_nothing"
+    CATEGORY = "Anvil"
+    
+    def do_nothing(self, text="", color="blue"):
+        # This node does nothing - it's just for documentation
+        return {}</code></pre>
+      
+      <h4>2. Anvil-Specific Node Types</h4>
+      <ul>
+        <li><strong>AnvilComment</strong> - Documentation nodes</li>
+        <li><strong>AnvilNote</strong> - Rich text annotations</li>
+        <li><strong>AnvilSection</strong> - Workflow organization</li>
+        <li><strong>AnvilExternal</strong> - Links to external Anvil functionality</li>
+        <li><strong>AnvilData</strong> - Data processing nodes</li>
+        <li><strong>AnvilAPI</strong> - API integration nodes</li>
+      </ul>
+    </div>
+    
+    <h3>Implementation Strategy</h3>
+    <ol>
+      <li><strong>Create Anvil-specific custom nodes</strong> for ComfyUI</li>
+      <li><strong>Build Anvil app</strong> that reads ComfyUI JSON</li>
+      <li><strong>Implement node filtering</strong> (ComfyUI vs Anvil nodes)</li>
+      <li><strong>Add rich documentation</strong> capabilities</li>
+      <li><strong>Create workflow editor</strong> in Anvil</li>
+    </ol>
+    
+    <h3>Example Workflow Structure</h3>
+    <pre><code>{
+  "nodes": [
+    {
+      "id": 1,
+      "type": "LoadImage",
+      "pos": [100, 100],
+      "size": {"0": 200, "1": 100}
+    },
+    {
+      "id": 2,
+      "type": "AnvilComment",
+      "pos": [100, 250],
+      "size": {"0": 200, "1": 50},
+      "text": "This section processes the input image"
+    },
+    {
+      "id": 3,
+      "type": "AnvilExternal",
+      "pos": [100, 350],
+      "size": {"0": 200, "1": 50},
+      "anvil_function": "custom_image_processor"
+    }
+  ]
+}</code></pre>
+    
+    <h3>Technical Considerations</h3>
+    <ul>
+      <li><strong>Node Filtering:</strong> Anvil nodes don't break ComfyUI execution</li>
+      <li><strong>Schema Extension:</strong> Extend ComfyUI's node definitions with Anvil-specific nodes</li>
+      <li><strong>Workflow Parsing:</strong> Parse workflow JSON in Anvil to extract node definitions</li>
+      <li><strong>UI Generation:</strong> Generate Anvil forms based on schema</li>
+      <li><strong>Consistency:</strong> Maintain consistency between ComfyUI and Anvil</li>
+    </ul>
+  </div>
+  
+  <div class="future-features">
+    <h2>🚀 Future Features & Ideas</h2>
+    
+    <h3>JavaScript Libraries Integration Enhancements</h3>
+    <ul>
+      <li><strong>Visual Workflow Builder</strong> - Drag-and-drop interface for creating library combinations</li>
+      <li><strong>Performance Analytics</strong> - Track library usage and performance metrics</li>
+      <li><strong>Auto-Optimization</strong> - AI-powered bundle optimization based on usage patterns</li>
+      <li><strong>Library Marketplace</strong> - Community-driven library sharing and discovery</li>
+      <li><strong>Version Management</strong> - Automated library updates and compatibility checking</li>
+    </ul>
+    
+    <h3>AI-Powered Features</h3>
+    <ul>
+      <li><strong>Code Generation</strong> - AI generates Python wrappers from JS library analysis</li>
+      <li><strong>Cross-Library Intelligence</strong> - AI suggests optimal library combinations</li>
+      <li><strong>Performance Optimization</strong> - AI analyzes and optimizes library usage</li>
+      <li><strong>Documentation Generation</strong> - AI creates comprehensive documentation from code analysis</li>
+      <li><strong>Testing Automation</strong> - AI generates test cases for library integrations</li>
+    </ul>
+    
+    <h3>Integration Possibilities</h3>
+    <ul>
+      <li><strong>ComfyUI Workflow Editor</strong> - Visual workflow creation with ComfyUI compatibility</li>
+      <li><strong>3D Scene Builder</strong> - Three.js + GSAP integration for interactive 3D experiences</li>
+      <li><strong>Game Development Suite</strong> - Phaser.js + custom Anvil nodes for game creation</li>
+      <li><strong>Data Visualization Studio</strong> - Chart.js + D3.js integration for advanced visualizations</li>
+      <li><strong>Animation Studio</strong> - GSAP + custom timeline editor for complex animations</li>
+    </ul>
+  </div>
+  
+  <div class="development-phases">
+    <h2>📅 Development Phases</h2>
+    
+    <h3>Phase 1: Foundation (Current)</h3>
+    <ul>
+      <li>✅ JavaScript Libraries Integration Strategy</li>
+      <li>✅ Data Files as Package Manager</li>
+      <li>✅ Python Wrapper Functions</li>
+      <li>✅ AI-Accessible Development Files</li>
+      <li>✅ Documentation System</li>
+    </ul>
+    
+    <h3>Phase 2: Core Implementation</h3>
+    <ul>
+      <li>🔄 GSAP Integration</li>
+      <li>🔄 Phaser.js Integration</li>
+      <li>🔄 Three.js Integration</li>
+      <li>🔄 Chart.js Integration</li>
+      <li>🔄 Cross-Library Features</li>
+    </ul>
+    
+    <h3>Phase 3: Advanced Features</h3>
+    <ul>
+      <li>⏳ AI-Powered Code Generation</li>
+      <li>⏳ Performance Analytics</li>
+      <li>⏳ Visual Workflow Builder</li>
+      <li>⏳ Auto-Optimization</li>
+      <li>⏳ Library Marketplace</li>
+    </ul>
+    
+    <h3>Phase 4: Specialized Integrations</h3>
+    <ul>
+      <li>⏳ ComfyUI Workflow Editor</li>
+      <li>⏳ 3D Scene Builder</li>
+      <li>⏳ Game Development Suite</li>
+      <li>⏳ Data Visualization Studio</li>
+      <li>⏳ Animation Studio</li>
+    </ul>
+  </div>
+  
+  <div class="idea-capture">
+    <h2>💡 Idea Capture</h2>
+    <p>This section is for documenting new ideas and concepts as they emerge:</p>
+    
+    <div class="idea-template">
+      <h3>New Idea Template</h3>
+      <pre><code>## [Idea Name]
+**Date:** [Date]
+**Status:** [Concept/Planning/Implementation/Complete]
+
+### Description
+[Brief description of the idea]
+
+### Benefits
+- Benefit 1
+- Benefit 2
+- Benefit 3
+
+### Technical Approach
+[How it would be implemented]
+
+### Dependencies
+- Dependency 1
+- Dependency 2
+
+### Next Steps
+1. Step 1
+2. Step 2
+3. Step 3</code></pre>
+    </div>
+  </div>
+  
+  <div class="next-steps">
+    <h2>🎯 Next Steps</h2>
+    <ol>
+      <li>Complete Phase 1 implementation (JavaScript Libraries Integration)</li>
+      <li>Begin Phase 2 core implementation</li>
+      <li>Research ComfyUI custom node development</li>
+      <li>Prototype Anvil custom nodes for ComfyUI</li>
+      <li>Document additional ideas in this roadmap</li>
+    </ol>
+  </div>
+</div>
+
+<style>
+.roadmap-features {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+}
+
+.breadcrumb-nav {
+  background: #f8f9fa;
+  padding: 10px 15px;
+  border-radius: 5px;
+  margin-bottom: 15px;
+  font-size: 14px;
+}
+
+.breadcrumb-nav a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+.breadcrumb-nav a:hover {
+  text-decoration: underline;
+}
+
+.page-nav {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  padding: 15px;
+  background: #e9ecef;
+  border-radius: 8px;
+}
+
+.nav-btn {
+  padding: 10px 20px;
+  background: #007bff;
+  color: white;
+  text-decoration: none;
+  border-radius: 5px;
+  transition: background 0.3s;
+}
+
+.nav-btn:hover {
+  background: #0056b3;
+}
+
+.overview, .copol-language, .copol-architecture, .copol-comfyui-integration,
+.copol-api-extensions, .copol-implementation-phases, .copol-examples,
+.copol-technical-considerations, .comfyui-integration, .future-features, 
+.development-phases, .idea-capture, .next-steps {
+  background: white;
+  padding: 20px;
+  margin-bottom: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.virtual-concepts, .translation-examples {
+  background: #f8f9fa;
+  padding: 15px;
+  border-radius: 5px;
+  margin-top: 15px;
+}
+
+.node-examples, .idea-template {
+  background: #f8f9fa;
+  padding: 15px;
+  border-radius: 5px;
+  margin-top: 15px;
+}
+
+h1, h2, h3 {
+  color: #333;
+}
+
+ul, ol {
+  padding-left: 20px;
+}
+
+li {
+  margin-bottom: 8px;
+}
+
+code {
+  background: #f8f9fa;
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-family: 'Courier New', monospace;
+}
+
+pre {
+  background: #f8f9fa;
+  padding: 15px;
+  border-radius: 5px;
+  overflow-x: auto;
+  border-left: 4px solid #007bff;
+}
+
+pre code {
+  background: none;
+  padding: 0;
+}
+</style>

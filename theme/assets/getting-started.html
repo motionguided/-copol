@@ -1,0 +1,214 @@
+<div class="getting-started">
+  <div class="breadcrumb-nav">
+    <a href="index.html">🏠 Home</a> > Getting Started
+  </div>
+  
+  <div class="page-nav">
+    <a href="index.html" class="nav-btn">← Back to Home</a>
+    <a href="implementation-guide.html" class="nav-btn">Implementation Guide →</a>
+  </div>
+  
+  <h1>Getting Started</h1>
+  
+  <div class="quick-start">
+    <h2>Quick Start Instructions</h2>
+    <ol>
+      <li><strong>Read the documentation</strong> in `/theme/assets/index.html`</li>
+      <li><strong>Follow the getting started guide</strong> (this page)</li>
+      <li><strong>Implement the architecture</strong> using the provided wrapper functions</li>
+      <li><strong>Upload JavaScript libraries</strong> to Anvil Data Files</li>
+    </ol>
+  </div>
+  
+  <div class="architecture-overview">
+    <h2>Architecture Overview</h2>
+    <p>The core concept uses a <strong>proxy pattern</strong> where Python wrapper functions in <code>server_code/</code> act as bridges between AI tools and JavaScript libraries stored in Data Files.</p>
+    
+    <h3>Key Components:</h3>
+    <ul>
+      <li><strong>Library Manager</strong> - Central package manager for all JS libraries</li>
+      <li><strong>Wrapper Functions</strong> - AI-accessible Python interfaces for each library</li>
+      <li><strong>Data Files</strong> - Runtime JavaScript libraries with CDN performance</li>
+      <li><strong>Analysis Tools</strong> - Functions to read and analyze JS library content</li>
+    </ul>
+  </div>
+  
+  <div class="implementation-steps">
+    <h2>Implementation Steps</h2>
+    
+    <h3>Phase 1: Setup</h3>
+    <ol>
+      <li>Create new Anvil app called <code>anvil-js-libraries</code></li>
+      <li>Copy wrapper files from this discussion to the new repo</li>
+      <li>Set up the library manager structure</li>
+      <li>Upload JavaScript libraries to Data Files</li>
+    </ol>
+    
+    <h3>Phase 2: Core Implementation</h3>
+    <ol>
+      <li>Implement GSAP integration (already started)</li>
+      <li>Add Phaser.js integration</li>
+      <li>Add Three.js integration</li>
+      <li>Add Chart.js integration</li>
+    </ol>
+    
+    <h3>Phase 3: Advanced Features</h3>
+    <ol>
+      <li>Create cross-library functionality</li>
+      <li>Implement custom bundle generation</li>
+      <li>Add AI-powered refactoring tools</li>
+      <li>Optimize performance</li>
+    </ol>
+  </div>
+  
+  <div class="files-to-copy">
+    <h2>Files to Copy to New Repo</h2>
+    <p>Copy these files to your new monorepo:</p>
+    
+    <h3>Documentation Files:</h3>
+    <ul>
+      <li><code>README.md</code> - Main project overview</li>
+      <li><code>theme/assets/index.html</code> - Documentation hub</li>
+      <li><code>theme/assets/getting-started.html</code> - This page</li>
+      <li><code>theme/assets/implementation-guide.html</code> - Complete architecture</li>
+      <li><code>theme/assets/quick-reference.html</code> - Development reference</li>
+    </ul>
+    
+    <h3>Python Wrapper Files:</h3>
+    <ul>
+      <li><code>server_code/gsap_wrappers.py</code> - GSAP Python interfaces</li>
+      <li><code>server_code/library_manager.py</code> - Central package manager</li>
+      <li><code>server_code/phaser_wrappers.py</code> - Phaser Python interfaces</li>
+      <li><code>server_code/threejs_wrappers.py</code> - Three.js Python interfaces</li>
+      <li><code>server_code/data_files_analyzer.py</code> - Data Files content analysis</li>
+      <li><code>server_code/js_to_python_refactorer.py</code> - JS to Python conversion</li>
+    </ul>
+  </div>
+  
+  <div class="ai-continuity">
+    <h2>AI Continuity</h2>
+    <p>When you open your new monorepo folder, tell the AI:</p>
+    <blockquote>
+      "I'm implementing a JavaScript libraries integration strategy for Anvil apps. I have a comprehensive architecture plan that uses Data Files as a package manager with Python wrapper functions. The goal is to create AI-friendly development files that can read and analyze JavaScript libraries stored in Data Files, then generate Python wrappers and refactor JS code to Python equivalents. I need help implementing this architecture with GSAP, Phaser, Three.js, and other libraries."
+    </blockquote>
+    
+    <p><strong>Key Points for AI:</strong></p>
+    <ul>
+      <li>This is a <strong>monorepo approach</strong> for JavaScript libraries</li>
+      <li><strong>Data Files</strong> serve as the package manager for runtime files</li>
+      <li><strong>Python wrappers</strong> provide AI-accessible development interfaces</li>
+      <li><strong>Complete library analysis</strong> is possible through Data Files access</li>
+      <li><strong>Cross-library features</strong> can be easily implemented</li>
+      <li><strong>AI can refactor JS to Python</strong> with full library understanding</li>
+    </ul>
+  </div>
+  
+  <div class="next-steps">
+    <h2>Ready to Start!</h2>
+    <p>You now have everything needed to implement this architecture. The documentation is designed to be embedded in Anvil forms, making it part of your actual application.</p>
+    
+    <div class="highlight-box">
+      <strong>Pro Tip:</strong> These HTML pages can be embedded directly in Anvil forms using the HTMLTemplate component, making your documentation part of the application itself!
+    </div>
+  </div>
+</div>
+
+<style>
+.getting-started {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+}
+
+.breadcrumb-nav {
+  background: #f8f9fa;
+  padding: 10px 15px;
+  border-radius: 5px;
+  margin-bottom: 15px;
+  font-size: 14px;
+}
+
+.breadcrumb-nav a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+.breadcrumb-nav a:hover {
+  text-decoration: underline;
+}
+
+.page-nav {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  padding: 15px;
+  background: #e9ecef;
+  border-radius: 8px;
+}
+
+.nav-btn {
+  padding: 10px 20px;
+  background: #007bff;
+  color: white;
+  text-decoration: none;
+  border-radius: 5px;
+  transition: background 0.3s;
+}
+
+.nav-btn:hover {
+  background: #0056b3;
+}
+
+.quick-start, .architecture-overview, .implementation-steps, 
+.files-to-copy, .ai-continuity, .next-steps {
+  background: white;
+  padding: 20px;
+  margin-bottom: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+blockquote {
+  background: #f8f9fa;
+  border-left: 4px solid #007bff;
+  padding: 15px;
+  margin: 15px 0;
+  font-style: italic;
+}
+
+.highlight-box {
+  background: #e7f3ff;
+  border: 1px solid #007bff;
+  padding: 15px;
+  border-radius: 5px;
+  margin-top: 15px;
+}
+
+h1, h2, h3 {
+  color: #333;
+}
+
+ul, ol {
+  padding-left: 20px;
+}
+
+li {
+  margin-bottom: 8px;
+}
+
+code {
+  background: #f8f9fa;
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-family: 'Courier New', monospace;
+}
+
+pre {
+  background: #f8f9fa;
+  padding: 15px;
+  border-radius: 5px;
+  overflow-x: auto;
+}
+</style>
