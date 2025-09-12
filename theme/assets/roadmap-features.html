@@ -408,6 +408,444 @@ class AnvilCommentNode:
     </ul>
   </div>
   
+  <div class="xml-editor-integration">
+    <h2>📝 XML Editor Integration - Complete Implementation</h2>
+    
+    <h3>✅ Current Status: Xonomy Integration Complete</h3>
+    <ul>
+      <li>✅ <strong>Xonomy XML Editor Integration</strong> - Fully functional with context menus</li>
+      <li>✅ <strong>Multiple Example Demos</strong> - Simple XML, COBOL XML, MusicXML</li>
+      <li>✅ <strong>View Mode Toggle</strong> - Nerd Mode (technical) and Laic Mode (user-friendly)</li>
+      <li>✅ <strong>Package Management System</strong> - Organized documentation in `theme/assets/packages/`</li>
+      <li>✅ <strong>Demo Library</strong> - Comprehensive examples with live demos</li>
+      <li>✅ <strong>Working Demos</strong> - `xonomy-minimal-demo.html` and `xonomy-working-demo.html`</li>
+      <li>✅ <strong>Clean File Structure</strong> - Working vs broken files clearly documented</li>
+    </ul>
+    
+    <h3>🏗️ Architecture Analysis & Capabilities</h3>
+    <div class="architecture-analysis">
+      <h4>Core Components Discovered</h4>
+      <ul>
+        <li><strong>xonomy.js</strong> (~1800 lines) - Main editor engine with dual-mode system</li>
+        <li><strong>xonomy.css</strong> (~467 lines) - Dual-mode styling (nerd/laic)</li>
+        <li><strong>dtd2xonomy.js</strong> (~541 lines) - DTD to Xonomy spec converter</li>
+        <li><strong>detect.js</strong> - Auto-detection utilities</li>
+      </ul>
+      
+      <h4>Key Architecture Patterns</h4>
+      <ul>
+        <li><strong>Dual Mode System</strong> - "nerd" (technical) vs "laic" (user-friendly)</li>
+        <li><strong>Specification-Driven</strong> - Uses JSON specs to define XML structure</li>
+        <li><strong>Event-Driven</strong> - jQuery-based event handling</li>
+        <li><strong>Modular Design</strong> - Separate concerns (parsing, rendering, validation)</li>
+      </ul>
+      
+      <h4>API Structure Discovered</h4>
+      <div class="code-block">
+<strong>Core Functions:</strong>
+Xonomy.render(xml, container, docSpec)  // Initialize editor
+Xonomy.harvest()                        // Get XML content
+Xonomy.setMode("nerd"|"laic")          // Switch modes
+
+<strong>Document Specification Structure:</strong>
+var docSpec = {
+    onchange: function() { ... },        // Called on changes
+    validate: function(obj) { ... },     // Custom validation
+    elements: {                          // Element definitions
+        "elementName": {
+            menu: [...],                 // Context menu items
+            attributes: {...},           // Attribute definitions
+            canDropTo: [...],           // Drag & drop targets
+            hasText: true/false,        // Allow text content
+            mustBeBefore: [...],        // Ordering constraints
+            mustBeAfter: [...]
+        }
+    }
+};
+
+<strong>Predefined Action Functions:</strong>
+- Xonomy.newElementChild - Add child element
+- Xonomy.newElementBefore/After - Add sibling elements
+- Xonomy.deleteElement - Delete element
+- Xonomy.newAttribute - Add attribute
+- Xonomy.deleteAttribute - Delete attribute
+- Xonomy.editRaw - Raw XML editing
+- Xonomy.duplicateElement - Copy element
+- Xonomy.moveElementUp/Down - Move elements
+      </div>
+    </div>
+    
+    <h3>🎨 ComfyUI + Xonomy Hybrid Architecture</h3>
+    <div class="comfyui-hybrid">
+      <h4>Vision: ComfyUI as Single Source of Truth</h4>
+      <p>Use ComfyUI's JSON workflow system as the single source of truth while leveraging Xonomy's XML editing capabilities. This creates a powerful hybrid that gives us the best of both worlds.</p>
+      
+      <h4>Architecture Overview</h4>
+      <div class="code-block">
+ComfyUI JSON Workflow (Single Source of Truth)
+        ↓
+Custom COPOL Nodes (JSON → XSD Bridge)
+        ↓
+Xonomy XML Editor (Schema-Driven Editing)
+        ↓
+Anvil Server Functions (Validation & Processing)
+        ↓
+COPOL Platform (AI Image Generation Pipeline)
+      </div>
+      
+      <h4>Core Concept: Custom ComfyUI Nodes as XSD Bridge</h4>
+      <div class="code-block">
+<strong>XSD Generator Node Example:</strong>
+class XSDGeneratorNode:
+    @classmethod
+    def INPUT_TYPES(cls):
+        return {
+            "required": {
+                "schema_name": ("STRING", {"default": "cobol_program"}),
+                "element_type": (["COBOL_PROGRAM", "DATA_DIVISION", "PROCEDURE_DIVISION"],),
+                "validation_rules": ("STRING", {"multiline": True, "default": ""}),
+            }
+        }
+    
+    RETURN_TYPES = ("XSD_SCHEMA", "XONOMY_SPEC", "XML_TEMPLATE")
+    FUNCTION = "generate_xsd_bridge"
+    CATEGORY = "COPOL/XML"
+      </div>
+      
+      <h4>Benefits of Hybrid Approach</h4>
+      <ul>
+        <li><strong>Single Source of Truth</strong> - ComfyUI JSON workflows define everything</li>
+        <li><strong>Rich XML Editing</strong> - Xonomy provides professional XML editing</li>
+        <li><strong>AI Integration</strong> - Seamless connection to AI image generation</li>
+        <li><strong>Minimal Complexity</strong> - Clear separation of concerns</li>
+      </ul>
+    </div>
+    <p><strong>The Core Concept:</strong> To build complete XML editors (like MusicXML), we need to:</p>
+    <ol>
+      <li><strong>Get XSD files</strong> (official XML schemas)</li>
+      <li><strong>Convert XSD to Xonomy document specifications</strong> (JavaScript)</li>
+      <li><strong>Generate menu actions</strong> based on XSD constraints</li>
+      <li><strong>Handle complex XSD features</strong> (inheritance, extensions, groups)</li>
+    </ol>
+    
+    <h3>🔧 Hybrid Architecture Approach</h3>
+    <p><strong>Best of Both Worlds:</strong></p>
+    <ul>
+      <li><strong>Xonomy</strong> - Great for user interaction and editing</li>
+      <li><strong>Saxon-JS</strong> - Handles complex XSD validation</li>
+      <li><strong>Python Backend</strong> - Manages the conversion process</li>
+      <li><strong>Incremental Approach</strong> - Start simple, add complexity</li>
+    </ul>
+    
+    <h3>📋 FAQ Section</h3>
+    <div class="faq-section">
+      <h4>Q: What exactly is a Xonomy document specification?</h4>
+      <p><strong>A:</strong> It's a JavaScript object that tells Xonomy:
+      - What XML elements can exist
+      - Where they can be placed
+      - What attributes they can have
+      - What menu actions are available
+      - How to validate content</p>
+      
+      <h4>Q: Why can't we just use the XSD directly?</h4>
+      <p><strong>A:</strong> Xonomy is JavaScript-based and needs its own format. XSD is XML Schema Definition (XML format), but Xonomy needs JavaScript objects to define behavior.</p>
+      
+      <h4>Q: What's the hardest part of XSD → Xonomy conversion?</h4>
+      <p><strong>A:</strong> Handling complex XSD features like:
+      - Element inheritance and extensions
+      - Complex content models (sequences, choices, groups)
+      - Attribute groups and attribute inheritance
+      - Namespace handling</p>
+      
+      <h4>Q: How big would a complete MusicXML Xonomy spec be?</h4>
+      <p><strong>A:</strong> Massive! MusicXML XSD has hundreds of elements. You'd need to:
+      - Start with a subset (like just notes and basic elements)
+      - Build incrementally
+      - Use Python backend for complex validation</p>
+      
+      <h4>Q: Saxon-JS vs Xonomy - which is better?</h4>
+      <p><strong>A:</strong> Hybrid approach is best:
+      - <strong>Xonomy</strong> - For editing and user interaction
+      - <strong>Saxon-JS</strong> - For XSD validation and complex rules
+      - <strong>Python Backend</strong> - For XSD parsing and conversion</p>
+    </div>
+    
+    <h3>🎵 MusicXML Editor Development (Priority: HIGH)</h3>
+    <div class="musicxml-phases">
+      <h4>Phase 1: Foundation</h4>
+      <ul>
+        <li>Download official MusicXML XSD schema</li>
+        <li>Build Python XSD parser (converts XSD to Xonomy spec)</li>
+        <li>Create basic MusicXML elements (note, pitch, duration)</li>
+        <li>Test with simple MusicXML files</li>
+      </ul>
+      
+      <h4>Phase 2: Core Elements</h4>
+      <ul>
+        <li>Add measure, part, score elements</li>
+        <li>Handle inheritance and extensions</li>
+        <li>Integrate Saxon-JS for validation</li>
+        <li>Build incremental loading system</li>
+      </ul>
+      
+      <h4>Phase 3: Advanced Features</h4>
+      <ul>
+        <li>Complete MusicXML coverage</li>
+        <li>Advanced features (grace notes, tuplets, etc.)</li>
+        <li>Performance optimization</li>
+        <li>User interface enhancements</li>
+      </ul>
+    </div>
+    
+    <h3>🔧 Technical Architecture</h3>
+    <div class="technical-architecture">
+      <h4>Frontend (JavaScript)</h4>
+      <pre><code>const editor = {
+    xonomy: "For editing and user interaction",
+    saxon: "For XSD validation and complex rules",
+    python: "For XSD parsing and conversion"
+};</code></pre>
+      
+      <h4>Backend (Python/Anvil)</h4>
+      <pre><code>@anvil.server.callable
+def generate_xonomy_spec_from_xsd(xsd_file):
+    """Convert XSD to Xonomy document spec"""
+    schema = xmlschema.XMLSchema(xsd_file)
+    return convert_to_xonomy_format(schema)
+
+@anvil.server.callable
+def validate_xml_with_xsd(xml_content, xsd_file):
+    """Use Saxon for validation"""
+    return saxon_validate(xml_content, xsd_file)</code></pre>
+    </div>
+    
+    <h3>📁 File Management Strategy</h3>
+    <div class="file-management">
+      <h4>Current Issue: Data Files Not Backed Up</h4>
+      <ul>
+        <li>New files in `data_files/` aren't being tracked</li>
+        <li>Risk of losing good work</li>
+        <li>Need proper version control</li>
+      </ul>
+      
+      <h4>Proposed Solution: GitHub Branch Strategy</h4>
+      <ol>
+        <li><strong>Keep files in original repos</strong> (xonomy-tools-master, etc.)</li>
+        <li><strong>Use GitHub branches</strong> for each repo to track changes</li>
+        <li><strong>Test uplink thoroughly</strong> before moving everything to `data_files/`</li>
+        <li><strong>Manual sync process</strong> until uplink is proven stable</li>
+      </ol>
+      
+      <h4>Implementation Plan</h4>
+      <ol>
+        <li><strong>Create branches</strong> for each integrated repo</li>
+        <li><strong>Document changes</strong> in each branch</li>
+        <li><strong>Test uplink</strong> with small changes first</li>
+        <li><strong>Gradual migration</strong> to `data_files/` once uplink is stable</li>
+      </ol>
+    </div>
+    
+    <h3>Architecture: Hybrid Frontend + Backend</h3>
+    <div class="architecture-diagram">
+      <pre><code>Anvil Frontend (Xonomy UI) ↔ Server Functions ↔ Python XML Processing
+        ↓                           ↓                    ↓
+    User Interface              Validation           lxml Processing
+    Syntax Highlighting         XSLT Transform       XSD Validation
+    Tree Visualization         Schema Loading        Large File Handling</code></pre>
+    </div>
+    
+    <h3>Python XML Processing Ecosystem</h3>
+    <div class="python-xml-stack">
+      <h4>Core Libraries</h4>
+      <ul>
+        <li><strong>lxml</strong> - Gold standard XML/HTML processing with XSLT 1.0/2.0 support</li>
+        <li><strong>xml.etree.ElementTree</strong> - Built-in lightweight XML processing</li>
+        <li><strong>xmlschema</strong> - Pure Python XSD 1.0/1.1 validator</li>
+        <li><strong>xmltodict</strong> - Convert XML to Python dictionaries</li>
+        <li><strong>dicttoxml</strong> - Convert Python objects to XML</li>
+      </ul>
+      
+      <h4>Advanced Features</h4>
+      <ul>
+        <li><strong>XSLT Processing</strong> - Server-side transformations using lxml.etree.XSLT</li>
+        <li><strong>Schema Validation</strong> - Real-time XSD validation with detailed error reporting</li>
+        <li><strong>Large File Handling</strong> - Streaming XML processing for big files</li>
+        <li><strong>Schematron Validation</strong> - Advanced validation using lxml.isoschematron</li>
+      </ul>
+    </div>
+    
+    <h3>Xonomy Frontend Features</h3>
+    <ul>
+      <li>✅ <strong>Web-Native</strong> - Embeddable in Anvil forms</li>
+      <li>✅ <strong>Syntax Highlighting</strong> - Beautiful XML display</li>
+      <li>✅ <strong>Context Menus</strong> - Right-click operations for XML elements</li>
+      <li>✅ <strong>Drag & Drop</strong> - Tree node manipulation</li>
+      <li>✅ <strong>Customizable UI</strong> - Adaptable to different XML schemas</li>
+      <li>✅ <strong>Lightweight</strong> - Fast client-side operations</li>
+    </ul>
+    
+    <h3>Server Functions Architecture</h3>
+    <div class="server-functions">
+      <h4>XML Processing Functions</h4>
+      <pre><code>@anvil.server.callable
+def validate_xml(xml_content, schema_url=None):
+    """Validate XML against XSD schema"""
+    # Use lxml for validation
+    # Return validation results with error details
+
+@anvil.server.callable  
+def transform_xml(xml_content, xslt_content):
+    """Apply XSLT transformation"""
+    # Use lxml.etree.XSLT
+    # Return transformed XML
+
+@anvil.server.callable
+def load_xml_schema(schema_url):
+    """Load and parse XSD schema"""
+    # Parse schema for frontend hints
+    # Return schema structure for Xonomy
+
+@anvil.server.callable
+def process_large_xml(file_path, operation):
+    """Handle large XML files server-side"""
+    # Streaming XML processing
+    # Return processed results</code></pre>
+    </div>
+    
+    <h3>Integration Benefits</h3>
+    <div class="benefits-pros-cons">
+      <h4>✅ Pros</h4>
+      <ul>
+        <li><strong>Best of Both Worlds</strong> - Xonomy's UI + Python's XML processing power</li>
+        <li><strong>Anvil Integration</strong> - Server functions handle complex XML operations</li>
+        <li><strong>Scalability</strong> - Python backend can handle heavy processing</li>
+        <li><strong>Rich Ecosystem</strong> - Access to all Python XML libraries</li>
+        <li><strong>Validation</strong> - Server-side XSD validation before sending to frontend</li>
+        <li><strong>XSLT Processing</strong> - Transform XML on the server</li>
+        <li><strong>Large Files</strong> - Handle big XML files server-side</li>
+      </ul>
+      
+      <h4>❌ Cons</h4>
+      <ul>
+        <li><strong>Network Latency</strong> - Round-trips between frontend and backend</li>
+        <li><strong>Complexity</strong> - Two systems to maintain</li>
+        <li><strong>State Management</strong> - Keeping frontend/backend in sync</li>
+      </ul>
+    </div>
+    
+    <h3>Alternative Backend Options</h3>
+    <div class="alternative-backends">
+      <h4>QXmlEdit Refactoring (Advanced Option)</h4>
+      <p>For enterprise-grade XML processing, QXmlEdit could be refactored to run as a backend service:</p>
+      <ul>
+        <li><strong>Rich XML Processing Engine</strong> - Sophisticated parsing and manipulation</li>
+        <li><strong>Schema Support</strong> - Built-in XSD/DTD validation</li>
+        <li><strong>Large File Handling</strong> - Optimized for big XML files</li>
+        <li><strong>Tree Operations</strong> - Advanced XML tree manipulation</li>
+        <li><strong>Refactoring Strategy</strong> - Extract Qt XML engine, create Python bindings</li>
+      </ul>
+      
+      <h4>Recommendation</h4>
+      <p><strong>Use Xonomy + Python backend</strong> for most use cases. Only consider QXmlEdit refactoring if you need enterprise-grade XML processing features that exceed Xonomy's capabilities.</p>
+    </div>
+    
+    <h3>Implementation Strategy</h3>
+    <ol>
+      <li><strong>Download Xonomy</strong> to data_files directory</li>
+      <li><strong>Create Anvil server functions</strong> for XML processing</li>
+      <li><strong>Modify Xonomy</strong> to call Anvil server functions for validation/transformation</li>
+      <li><strong>Install Python XML libraries</strong> (lxml, xmlschema, etc.)</li>
+      <li><strong>Build integration layer</strong> between Xonomy and server functions</li>
+      <li><strong>Add schema-aware editing</strong> hints from server</li>
+    </ol>
+    
+    <h3>Use Cases</h3>
+    <ul>
+      <li><strong>COPOL Schema Editing</strong> - Edit XML schemas for COBOL validation</li>
+      <li><strong>Configuration Management</strong> - Edit complex XML configuration files</li>
+      <li><strong>Data Transformation</strong> - XSLT-based data processing workflows</li>
+      <li><strong>Document Processing</strong> - XML document editing and validation</li>
+      <li><strong>API Integration</strong> - XML-based API request/response editing</li>
+    </ul>
+  </div>
+
+  <div class="phaser-game-integration">
+    <h2>🎮 Phaser Game Integration - Modularization Complete</h2>
+    
+    <h3>✅ Phaser Editor Game Modularization</h3>
+    <p>Successfully converted Phaser Editor 2D games into modular, embeddable libraries for web applications (including Anvil.works custom HTML forms).</p>
+    
+    <h3>🏗️ Modularization Architecture</h3>
+    <div class="phaser-architecture">
+      <h4>What Was Accomplished</h4>
+      <ul>
+        <li><strong>Game Wrapper Class</strong> - Encapsulates Phaser game instance with clean API</li>
+        <li><strong>UMD Library Build</strong> - Built for maximum compatibility with external Phaser dependency</li>
+        <li><strong>Dynamic Loading</strong> - Script tag approach for on-demand game loading</li>
+        <li><strong>Configurable Assets</strong> - `assetsBaseUrl` option for different hosting environments</li>
+        <li><strong>Clean API</strong> - `start()`, `stop()`, `destroy()` lifecycle methods</li>
+      </ul>
+      
+      <h4>Technical Implementation</h4>
+      <div class="code-block">
+<strong>Basic Usage Pattern:</strong>
+let gameInstance = null;
+
+async function startGame() {
+    if (gameInstance) return;
+    
+    // Load game dynamically
+    const script = document.createElement('script');
+    script.src = './volcano-game.js';
+    
+    await new Promise((resolve, reject) => {
+        script.onload = () => {
+            gameInstance = new window.VolcanoGame(
+                document.getElementById('game-container'),
+                {
+                    width: 800,
+                    height: 600,
+                    assetsBaseUrl: './static/assets/'
+                }
+            );
+            gameInstance.start();
+            resolve();
+        };
+        script.onerror = reject;
+        document.head.appendChild(script);
+    });
+}
+      </div>
+      
+      <h4>Key Benefits</h4>
+      <ul>
+        <li><strong>Scalable Game Collections</strong> - Perfect for hundreds of games</li>
+        <li><strong>On-Demand Loading</strong> - Games load only when needed</li>
+        <li><strong>External Dependencies</strong> - Phaser not bundled (1.4MB saved)</li>
+        <li><strong>Universal Compatibility</strong> - UMD works everywhere</li>
+        <li><strong>Clean Integration</strong> - Works in any web application</li>
+      </ul>
+      
+      <h4>Reusable Pattern for Future Games</h4>
+      <p>This modularization pattern works for any Phaser Editor 2D game. The key components:</p>
+      <ol>
+        <li><strong>Encapsulate</strong> the game in a wrapper class</li>
+        <li><strong>Build as UMD</strong> library with external Phaser</li>
+        <li><strong>Use script tag</strong> dynamic loading</li>
+        <li><strong>Make asset paths</strong> configurable</li>
+        <li><strong>Provide clean API</strong> with lifecycle methods</li>
+      </ol>
+    </div>
+    
+    <h3>🎯 Integration with COPOL Platform</h3>
+    <ul>
+      <li><strong>Anvil Custom HTML Forms</strong> - Games can be embedded directly</li>
+      <li><strong>Dynamic Game Loading</strong> - Perfect for scalable game libraries</li>
+      <li><strong>Asset Management</strong> - Configurable paths for different environments</li>
+      <li><strong>Performance Optimized</strong> - External Phaser dependency reduces bundle size</li>
+    </ul>
+  </div>
+
   <div class="future-features">
     <h2>🚀 Future Features & Ideas</h2>
     
@@ -457,6 +895,7 @@ class AnvilCommentNode:
       <li>🔄 Phaser.js Integration</li>
       <li>🔄 Three.js Integration</li>
       <li>🔄 Chart.js Integration</li>
+      <li>🔄 XML Editor Integration (Xonomy + Python backend)</li>
       <li>🔄 Cross-Library Features</li>
     </ul>
     
@@ -515,6 +954,7 @@ class AnvilCommentNode:
     <h2>🎯 Next Steps</h2>
     <ol>
       <li>Complete Phase 1 implementation (JavaScript Libraries Integration)</li>
+      <li><strong>Download Xonomy</strong> to data_files directory for XML Editor integration</li>
       <li>Begin Phase 2 core implementation</li>
       <li>Research ComfyUI custom node development</li>
       <li>Prototype Anvil custom nodes for ComfyUI</li>
@@ -573,8 +1013,8 @@ class AnvilCommentNode:
 
 .overview, .copol-language, .copol-architecture, .copol-comfyui-integration,
 .copol-api-extensions, .copol-implementation-phases, .copol-examples,
-.copol-technical-considerations, .comfyui-integration, .future-features, 
-.development-phases, .idea-capture, .next-steps {
+.copol-technical-considerations, .comfyui-integration, .xml-editor-integration,
+.future-features, .development-phases, .idea-capture, .next-steps {
   background: white;
   padding: 20px;
   margin-bottom: 20px;
@@ -594,6 +1034,40 @@ class AnvilCommentNode:
   padding: 15px;
   border-radius: 5px;
   margin-top: 15px;
+}
+
+.architecture-diagram, .python-xml-stack, .server-functions, 
+.benefits-pros-cons, .alternative-backends, .faq-section, 
+.musicxml-phases, .technical-architecture, .file-management,
+.architecture-analysis, .comfyui-hybrid, .phaser-architecture {
+  background: #f8f9fa;
+  padding: 15px;
+  border-radius: 5px;
+  margin-top: 15px;
+}
+
+.architecture-diagram pre {
+  background: #e9ecef;
+  border-left: 4px solid #28a745;
+}
+
+.server-functions pre {
+  background: #e9ecef;
+  border-left: 4px solid #17a2b8;
+}
+
+.benefits-pros-cons h4 {
+  margin-top: 15px;
+  margin-bottom: 10px;
+  color: #495057;
+}
+
+.benefits-pros-cons h4:first-child {
+  color: #28a745;
+}
+
+.benefits-pros-cons h4:last-child {
+  color: #dc3545;
 }
 
 h1, h2, h3 {

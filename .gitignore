@@ -2,3 +2,7 @@
 *.pyo
 __pycache__
 .anvil-data
+
+# Data Files - ignore all contents except requirements.txt
+data_files/*
+!data_files/requirements.txt

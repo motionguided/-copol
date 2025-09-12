@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Xonomy Package Documentation</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; line-height: 1.6; }
+        .package-header { background: #f0f8ff; padding: 20px; border-radius: 8px; margin-bottom: 20px; }
+        .section { margin: 20px 0; padding: 15px; border-left: 4px solid #007acc; background: #f9f9f9; }
+        .code-block { background: #f4f4f4; padding: 10px; border-radius: 4px; font-family: monospace; margin: 10px 0; }
+        .file-list { background: #e8f4fd; padding: 15px; border-radius: 5px; margin: 10px 0; }
+        .status-working { color: #28a745; font-weight: bold; }
+        .status-broken { color: #dc3545; font-weight: bold; }
+        .demo-links { background: #d4edda; padding: 15px; border-radius: 5px; margin: 10px 0; }
+        h1, h2, h3 { color: #333; }
+        h2 { border-bottom: 2px solid #007acc; padding-bottom: 5px; }
+    </style>
+</head>
+<body>
+    <div class="package-header">
+        <h1>📦 Xonomy XML Editor Package</h1>
+        <p><strong>Status:</strong> <span class="status-working">✅ WORKING</span></p>
+        <p><strong>Version:</strong> Original Xonomy Tools (2014)</p>
+        <p><strong>Purpose:</strong> Web-based, schema-driven XML editor for Anvil.works integration</p>
+        <p><strong>Last Updated:</strong> September 12, 2025</p>
+    </div>
+
+    <div class="section">
+        <h2>🎯 Package Overview</h2>
+        <p>Xonomy is a JavaScript-based XML editor that provides:</p>
+        <ul>
+            <li><strong>Schema-driven editing</strong> - Context menus based on XML structure</li>
+            <li><strong>Visual XML editing</strong> - Click-based interface with bubble menus</li>
+            <li><strong>Customizable specifications</strong> - Define element types and allowed actions</li>
+            <li><strong>Anvil.works ready</strong> - Can be embedded in custom HTML forms</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>📁 File Structure</h2>
+        <div class="file-list">
+            <h3>Core Files (Required):</h3>
+            <ul>
+                <li><code>xonomy.js</code> - Main Xonomy library</li>
+                <li><code>xonomy.css</code> - Styling for XML editor</li>
+                <li><code>minus.gif</code> - Collapse/expand icons</li>
+                <li><code>plus.gif</code> - Collapse/expand icons</li>
+                <li><code>bullet_arrow_down.png</code> - UI elements</li>
+                <li><code>draghandle.gif</code> - Drag and drop handle</li>
+            </ul>
+            
+            <h3>Working Demos:</h3>
+            <ul>
+                <li><code>data_files/xonomy-minimal-demo.html</code> - <span class="status-working">✅ WORKING</span> - Complete demo with 3 examples</li>
+                <li><code>data_files/xonomy-working-demo.html</code> - <span class="status-working">✅ WORKING</span> - Advanced features</li>
+            </ul>
+            
+            <h3>Demo Library:</h3>
+            <ul>
+                <li><strong>Simple XML:</strong> Person/name/age structure</li>
+                <li><strong>COBOL XML:</strong> Complete program with divisions</li>
+                <li><strong>MusicXML:</strong> Musical notation example</li>
+            </ul>
+            
+            <h3>Cleaned Up (Removed):</h3>
+            <ul>
+                <li><code>xonomy-simple-test.html</code> - <span class="status-broken">❌ REMOVED</span> - Context menu issues</li>
+                <li><code>xonomy-context-menu-demo.html</code> - <span class="status-broken">❌ REMOVED</span> - Context menu issues</li>
+                <li><code>xonomy-simple-demo.html</code> - <span class="status-broken">❌ REMOVED</span> - Button-based approach</li>
+                <li><code>xonomy-copol-test.html</code> - <span class="status-broken">❌ REMOVED</span> - Missing dependencies</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>🚀 Quick Start</h2>
+        <div class="demo-links">
+            <h3>Live Demos:</h3>
+            <p><strong>Local Development Server:</strong></p>
+            <ul>
+                <li><a href="http://localhost:8082/xonomy-minimal-demo.html" target="_blank">Main Demo</a> - Complete demo with Simple, COBOL, and MusicXML examples</li>
+                <li><a href="http://localhost:8082/xonomy-working-demo.html" target="_blank">Advanced Demo</a> - Full features</li>
+            </ul>
+            
+            <p><strong>File Locations:</strong></p>
+            <ul>
+                <li><code>data_files/xonomy-minimal-demo.html</code> - Main working demo</li>
+                <li><code>data_files/xonomy-working-demo.html</code> - Advanced demo</li>
+            </ul>
+            
+            <p><strong>Server Setup:</strong></p>
+            <div class="code-block">
+# Start local server for demos
+cd data_files
+python3 -m http.server 8082
+
+# Then visit: http://localhost:8082/xonomy-minimal-demo.html
+            </div>
+        </div>
+        
+        <h3>Basic Usage:</h3>
+        <div class="code-block">
+// 1. Include Xonomy files
+&lt;script src="xonomy.js"&gt;&lt;/script&gt;
+&lt;link rel="stylesheet" href="xonomy.css"&gt;
+
+// 2. Define document specification
+var docSpec = {
+    elements: {
+        "root": {
+            menu: [
+                {caption: "Add person", action: function(jsMe) {
+                    // Add element logic
+                }}
+            ]
+        }
+    }
+};
+
+// 3. Render XML editor
+Xonomy.lang = "en";
+Xonomy.render(xml, editorElement, docSpec);
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>🏗️ Complete Architecture Analysis</h2>
+        <div class="file-list">
+            <h3>Core Components Discovered</h3>
+            <ul>
+                <li><strong>xonomy.js</strong> (~1800 lines) - Main editor engine with dual-mode system</li>
+                <li><strong>xonomy.css</strong> (~467 lines) - Dual-mode styling (nerd/laic)</li>
+                <li><strong>dtd2xonomy.js</strong> (~541 lines) - DTD to Xonomy spec converter</li>
+                <li><strong>detect.js</strong> - Auto-detection utilities</li>
+            </ul>
+            
+            <h3>Key Architecture Patterns</h3>
+            <ul>
+                <li><strong>Dual Mode System</strong> - "nerd" (technical) vs "laic" (user-friendly)</li>
+                <li><strong>Specification-Driven</strong> - Uses JSON specs to define XML structure</li>
+                <li><strong>Event-Driven</strong> - jQuery-based event handling</li>
+                <li><strong>Modular Design</strong> - Separate concerns (parsing, rendering, validation)</li>
+            </ul>
+            
+            <h3>API Structure Discovered</h3>
+            <div class="code-block">
+<strong>Core Functions:</strong>
+Xonomy.render(xml, container, docSpec)  // Initialize editor
+Xonomy.harvest()                        // Get XML content
+Xonomy.setMode("nerd"|"laic")          // Switch modes
+
+<strong>Document Specification Structure:</strong>
+var docSpec = {
+    onchange: function() { ... },        // Called on changes
+    validate: function(obj) { ... },     // Custom validation
+    elements: {                          // Element definitions
+        "elementName": {
+            menu: [...],                 // Context menu items
+            attributes: {...},           // Attribute definitions
+            canDropTo: [...],           // Drag & drop targets
+            hasText: true/false,        // Allow text content
+            mustBeBefore: [...],        // Ordering constraints
+            mustBeAfter: [...]
+        }
+    }
+};
+
+<strong>Predefined Action Functions:</strong>
+- Xonomy.newElementChild - Add child element
+- Xonomy.newElementBefore/After - Add sibling elements
+- Xonomy.deleteElement - Delete element
+- Xonomy.newAttribute - Add attribute
+- Xonomy.deleteAttribute - Delete attribute
+- Xonomy.editRaw - Raw XML editing
+- Xonomy.duplicateElement - Copy element
+- Xonomy.moveElementUp/Down - Move elements
+            </div>
+        </div>
+        
+        <h3>Technical Capabilities Assessment</h3>
+        <div class="file-list">
+            <h4>Strengths (Confirmed)</h4>
+            <ul>
+                <li>✅ <strong>Mature API</strong> - Well-documented, stable interface</li>
+                <li>✅ <strong>Flexible Architecture</strong> - Highly customizable via document specifications</li>
+                <li>✅ <strong>Rich Feature Set</strong> - Drag & drop, validation, custom actions</li>
+                <li>✅ <strong>Dual Mode Support</strong> - Technical and user-friendly interfaces</li>
+                <li>✅ <strong>Extensible</strong> - Custom functions and validation</li>
+            </ul>
+            
+            <h4>Areas for Improvement (Identified)</h4>
+            <ul>
+                <li>⚠️ <strong>jQuery Dependency</strong> - Needs modernization</li>
+                <li>⚠️ <strong>Single Editor Limitation</strong> - One editor per page</li>
+                <li>⚠️ <strong>No Built-in XSD Support</strong> - Only DTD conversion</li>
+                <li>⚠️ <strong>Limited Server Integration</strong> - Client-side focused</li>
+                <li>⚠️ <strong>No Collaborative Features</strong> - Single-user only</li>
+            </ul>
+            
+            <h4>Integration Readiness</h4>
+            <ul>
+                <li>🟢 <strong>High</strong> - Easy to embed in Anvil forms</li>
+                <li>🟢 <strong>High</strong> - Server function integration straightforward</li>
+                <li>🟢 <strong>High</strong> - Document specification system perfect for COBOL</li>
+                <li>🟡 <strong>Medium</strong> - Schema support needs enhancement</li>
+                <li>🟡 <strong>Medium</strong> - Performance optimization needed for large files</li>
+                <li>🔴 <strong>Low</strong> - Collaborative features require significant work</li>
+            </ul>
+        </div>
+    </div>
+        <p><strong>The Core Concept:</strong> To build complete XML editors (like MusicXML), we need to:</p>
+        <ol>
+            <li><strong>Get XSD files</strong> (official XML schemas)</li>
+            <li><strong>Convert XSD to Xonomy document specifications</strong> (JavaScript)</li>
+            <li><strong>Generate menu actions</strong> based on XSD constraints</li>
+            <li><strong>Handle complex XSD features</strong> (inheritance, extensions, groups)</li>
+        </ol>
+        
+        <h3>🔧 Hybrid Architecture Approach</h3>
+        <p><strong>Best of Both Worlds:</strong></p>
+        <ul>
+            <li><strong>Xonomy</strong> - Great for user interaction and editing</li>
+            <li><strong>Saxon-JS</strong> - Handles complex XSD validation</li>
+            <li><strong>Python Backend</strong> - Manages the conversion process</li>
+            <li><strong>Incremental Approach</strong> - Start simple, add complexity</li>
+        </ul>
+        
+        <h3>📋 FAQ Section</h3>
+        <div class="code-block">
+<strong>Q: What exactly is a Xonomy document specification?</strong>
+A: It's a JavaScript object that tells Xonomy:
+- What XML elements can exist
+- Where they can be placed
+- What attributes they can have
+- What menu actions are available
+- How to validate content
+
+<strong>Q: Why can't we just use the XSD directly?</strong>
+A: Xonomy is JavaScript-based and needs its own format. XSD is XML Schema Definition (XML format), but Xonomy needs JavaScript objects to define behavior.
+
+<strong>Q: What's the hardest part of XSD → Xonomy conversion?</strong>
+A: Handling complex XSD features like:
+- Element inheritance and extensions
+- Complex content models (sequences, choices, groups)
+- Attribute groups and attribute inheritance
+- Namespace handling
+
+<strong>Q: How big would a complete MusicXML Xonomy spec be?</strong>
+A: Massive! MusicXML XSD has hundreds of elements. You'd need to:
+- Start with a subset (like just notes and basic elements)
+- Build incrementally
+- Use Python backend for complex validation
+
+<strong>Q: Saxon-JS vs Xonomy - which is better?</strong>
+A: Hybrid approach is best:
+- Xonomy - For editing and user interaction
+- Saxon-JS - For XSD validation and complex rules
+- Python Backend - For XSD parsing and conversion
+        </div>
+        
+        <h3>🎵 MusicXML Editor Development (Priority: HIGH)</h3>
+        <div class="file-list">
+            <h4>Phase 1: Foundation</h4>
+            <ul>
+                <li>Download official MusicXML XSD schema</li>
+                <li>Build Python XSD parser (converts XSD to Xonomy spec)</li>
+                <li>Create basic MusicXML elements (note, pitch, duration)</li>
+                <li>Test with simple MusicXML files</li>
+            </ul>
+            
+            <h4>Phase 2: Core Elements</h4>
+            <ul>
+                <li>Add measure, part, score elements</li>
+                <li>Handle inheritance and extensions</li>
+                <li>Integrate Saxon-JS for validation</li>
+                <li>Build incremental loading system</li>
+            </ul>
+            
+            <h4>Phase 3: Advanced Features</h4>
+            <ul>
+                <li>Complete MusicXML coverage</li>
+                <li>Advanced features (grace notes, tuplets, etc.)</li>
+                <li>Performance optimization</li>
+                <li>User interface enhancements</li>
+            </ul>
+        </div>
+        
+        <h3>🔧 Technical Architecture</h3>
+        <div class="code-block">
+// Frontend (JavaScript)
+const editor = {
+    xonomy: "For editing and user interaction",
+    saxon: "For XSD validation and complex rules",
+    python: "For XSD parsing and conversion"
+};
+
+// Backend (Python/Anvil)
+@anvil.server.callable
+def generate_xonomy_spec_from_xsd(xsd_file):
+    """Convert XSD to Xonomy document spec"""
+    schema = xmlschema.XMLSchema(xsd_file)
+    return convert_to_xonomy_format(schema)
+
+@anvil.server.callable
+def validate_xml_with_xsd(xml_content, xsd_file):
+    """Use Saxon for validation"""
+    return saxon_validate(xml_content, xsd_file)
+        </div>
+        
+        <h3>📁 File Management Strategy</h3>
+        <div class="file-list">
+            <h4>Current Issue: Data Files Not Backed Up</h4>
+            <ul>
+                <li>New files in `data_files/` aren't being tracked</li>
+                <li>Risk of losing good work</li>
+                <li>Need proper version control</li>
+            </ul>
+            
+            <h4>Proposed Solution: GitHub Branch Strategy</h4>
+            <ol>
+                <li><strong>Keep files in original repos</strong> (xonomy-tools-master, etc.)</li>
+                <li><strong>Use GitHub branches</strong> for each repo to track changes</li>
+                <li><strong>Test uplink thoroughly</strong> before moving everything to `data_files/`</li>
+                <li><strong>Manual sync process</strong> until uplink is proven stable</li>
+            </ol>
+            
+            <h4>Implementation Plan</h4>
+            <ol>
+                <li><strong>Create branches</strong> for each integrated repo</li>
+                <li><strong>Document changes</strong> in each branch</li>
+                <li><strong>Test uplink</strong> with small changes first</li>
+                <li><strong>Gradual migration</strong> to `data_files/` once uplink is stable</li>
+            </ol>
+        </div>
+        
+        <h3>🚀 Next Steps</h3>
+        <ol>
+            <li><strong>Download MusicXML XSD</strong> - Get the official schema</li>
+            <li><strong>Build XSD Parser</strong> - Python script to convert XSD to Xonomy</li>
+            <li><strong>Start with Subset</strong> - Begin with basic elements (notes, measures)</li>
+            <li><strong>Test Incrementally</strong> - Add complexity gradually</li>
+            <li><strong>Integrate Saxon-JS</strong> - For advanced validation when needed</li>
+        </ol>
+        
+        <p><strong>The hybrid approach gives us the best of both worlds: Xonomy's great UX with Saxon's powerful XSD handling!</strong></p>
+    </div>
+
+    <div class="section">
+        <h2>🔧 Integration with Anvil.works</h2>
+        <p><strong>Ready for Anvil Integration:</strong></p>
+        <ul>
+            <li>✅ Can be embedded in Anvil custom HTML forms</li>
+            <li>✅ JavaScript can communicate with Anvil server functions</li>
+            <li>✅ XML data can be sent to Python backend for processing</li>
+            <li>✅ Supports Python XML libraries (lxml, xml.etree, etc.)</li>
+        </ul>
+        
+        <h3>Next Steps for Anvil Integration:</h3>
+        <ol>
+            <li>Create Anvil custom HTML form</li>
+            <li>Embed Xonomy in the form</li>
+            <li>Add server functions to process XML data</li>
+            <li>Implement Python XML processing pipeline</li>
+        </ol>
+    </div>
+
+    <div class="section">
+        <h2>📚 Documentation References</h2>
+        <ul>
+            <li><a href="../xonomy-documentation-analysis.md">Xonomy Documentation Analysis</a></li>
+            <li><a href="../xonomy-analysis.md">Xonomy Codebase Analysis</a></li>
+            <li><a href="../comfyui-xonomy-hybrid-architecture.md">ComfyUI + Xonomy Architecture</a></li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>🐛 Known Issues & Solutions</h2>
+        <h3>Issues Resolved:</h3>
+        <ul>
+            <li>✅ <strong>Missing image files</strong> - Copied from original example</li>
+            <li>✅ <strong>DTD conversion errors</strong> - Bypassed with direct XML approach</li>
+            <li>✅ <strong>Context menu not appearing</strong> - Fixed with proper document spec</li>
+        </ul>
+        
+        <h3>Current Limitations:</h3>
+        <ul>
+            <li>❌ Original DTD conversion is buggy (use direct XML instead)</li>
+            <li>⚠️ Some advanced features may need custom implementation</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>💡 Customization Notes</h2>
+        <p><strong>For COPOL Integration:</strong></p>
+        <ul>
+            <li>Document specifications can be tailored for COBOL XML structures</li>
+            <li>Menu actions can be customized for specific workflows</li>
+            <li>Styling can be modified to match Anvil theme</li>
+            <li>Server functions can process XML data with Python libraries</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>🔄 Maintenance</h2>
+        <p><strong>Last Cleanup:</strong> September 12, 2025</p>
+        <ul>
+            <li>✅ Identified working vs broken demos</li>
+            <li>✅ Created minimal working implementation</li>
+            <li>✅ Documented complete setup process</li>
+            <li>✅ Prepared for Anvil integration</li>
+        </ul>
+    </div>
+</body>
+</html>

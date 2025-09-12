@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Volcano Game Test - Dynamic Loading Demo</title>
+    <!-- Only load Phaser framework - game loads on demand -->
+    <script src="https://cdn.jsdelivr.net/npm/phaser@3.80.1/dist/phaser.min.js"></script>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            background: #333;
+            font-family: Arial, sans-serif;
+        }
+        #game-container {
+            border: 2px solid #666;
+            margin: 20px auto;
+            display: block;
+        }
+        .controls {
+            text-align: center;
+            color: white;
+            margin: 20px;
+        }
+        button {
+            padding: 10px 20px;
+            margin: 5px;
+            font-size: 16px;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #45a049;
+        }
+        button:disabled {
+            background: #666;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body>
+    <div class="controls">
+        <h1>🎮 Volcano Game Test</h1>
+        <p>This tests our modularized Phaser game!</p>
+        <button id="start-btn" onclick="startGame()">Start Game</button>
+        <button id="stop-btn" onclick="stopGame()" disabled>Stop Game</button>
+        <button id="destroy-btn" onclick="destroyGame()" disabled>Destroy Game</button>
+    </div>
+    
+    <div id="game-container"></div>
+
+    <script>
+        let gameInstance = null;
+        let gameModule = null;
+        const container = document.getElementById('game-container');
+        const startBtn = document.getElementById('start-btn');
+        const stopBtn = document.getElementById('stop-btn');
+        const destroyBtn = document.getElementById('destroy-btn');
+
+        async function startGame() {
+            console.log('startGame() called');
+            
+            if (gameInstance) {
+                console.log('Game already running!');
+                return;
+            }
+
+            console.log('Loading Volcano Game dynamically...');
+            
+            try {
+                // Ensure Phaser is available before importing the game
+                if (typeof Phaser === 'undefined') {
+                    console.log('Waiting for Phaser to load...');
+                    await new Promise(resolve => {
+                        const checkPhaser = () => {
+                            if (typeof Phaser !== 'undefined') {
+                                console.log('Phaser is now available');
+                                resolve();
+                            } else {
+                                setTimeout(checkPhaser, 100);
+                            }
+                        };
+                        checkPhaser();
+                    });
+                }
+                
+                // Dynamically load the game module
+                if (!gameModule) {
+                    console.log('Loading volcano-game.js dynamically...');
+                    
+                    // For UMD modules, we need to load via script tag
+                    const script = document.createElement('script');
+                    script.src = './volcano-game.js?v=7';
+                    
+                    // Wait for the script to load
+                    await new Promise((resolve, reject) => {
+                        script.onload = () => {
+                            console.log('Game script loaded');
+                            // The game is now available as window.VolcanoGame
+                            gameModule = { default: window.VolcanoGame };
+                            resolve();
+                        };
+                        script.onerror = reject;
+                        document.head.appendChild(script);
+                    });
+                    
+                    console.log('Game module loaded:', gameModule);
+                }
+                
+                console.log('VolcanoGame available:', typeof gameModule.default);
+                console.log('VolcanoGame:', gameModule.default);
+                
+                console.log('Starting Volcano Game...');
+                
+                // Create game instance with custom options
+                gameInstance = new gameModule.default(container, {
+                    width: 800,
+                    height: 600,
+                    assetsBaseUrl: './static/assets/', // Point to our assets
+                    backgroundColor: "#2f2f2f"
+                });
+
+                console.log('Game instance created:', gameInstance);
+                
+                // Start the game
+                gameInstance.start();
+                
+                console.log('Game started!');
+                
+                // Update button states
+                startBtn.disabled = true;
+                stopBtn.disabled = false;
+                destroyBtn.disabled = false;
+                
+            } catch (error) {
+                console.error('Failed to load game:', error);
+                alert('Failed to load game. Check console for details.');
+            }
+        }
+
+        function stopGame() {
+            if (gameInstance) {
+                console.log('Stopping game...');
+                gameInstance.stop();
+                
+                // Update button states
+                startBtn.disabled = false;
+                stopBtn.disabled = true;
+                
+                console.log('Game stopped!');
+            }
+        }
+
+        function destroyGame() {
+            if (gameInstance) {
+                console.log('Destroying game...');
+                gameInstance.destroy();
+                gameInstance = null;
+                
+                // Clear the container
+                container.innerHTML = '';
+                
+                // Update button states
+                startBtn.disabled = false;
+                stopBtn.disabled = true;
+                destroyBtn.disabled = true;
+                
+                console.log('Game destroyed!');
+            }
+        }
+        
+        // Optional: Clear module cache for complete cleanup
+        function clearGameCache() {
+            gameModule = null;
+            console.log('Game module cache cleared');
+        }
+
+        // Page loaded - ready for dynamic game loading
+        window.addEventListener('load', function() {
+            console.log('Page loaded - ready for dynamic game loading');
+        });
+    </script>
+</body>
+</html>

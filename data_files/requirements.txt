@@ -1,0 +1,24 @@
+# COPOL JavaScript Libraries Integration - Package Requirements
+# This file lists all packages required for the COPOL JavaScript Libraries Integration project
+# These packages will be stored in Anvil Data Files for runtime access
+
+# Core JavaScript Libraries
+gsap
+phaser
+three
+chart.js
+d3
+
+# Python Dependencies (for server-side processing)
+stripe
+runpod
+
+# Additional Libraries (planned for future implementation)
+# These are documented in the roadmap but not yet implemented
+# - Turn.js (for book-like interfaces)
+# - ComfyUI integration libraries
+# - Additional visualization libraries
+
+# Note: This file serves as a reference for what packages need to be 
+# stored in Anvil Data Files. The actual JavaScript libraries (.js files)
+# should be uploaded to Anvil's Data Files section for CDN-like delivery.

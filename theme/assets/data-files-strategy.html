@@ -1,0 +1,367 @@
+<div class="data-files-strategy">
+  <div class="breadcrumb-nav">
+    <a href="index.html">🏠 Home</a> > Data Files Strategy
+  </div>
+  
+  <div class="page-nav">
+    <a href="implementation-guide.html" class="nav-btn">← Implementation Guide</a>
+    <a href="roadmap-features.html" class="nav-btn">Roadmap Features →</a>
+  </div>
+  
+  <h1>Data Files Strategy: Local Development + Anvil Production</h1>
+  <h2>Dual Approach for GitHub Repo Refactoring & Future Uplink Integration</h2>
+  
+  <div class="strategy-overview">
+    <h2>📋 Strategy Overview</h2>
+    <p><strong>Goal:</strong> Enable efficient development and refactoring of multiple GitHub repositories while preparing for seamless Anvil uplink integration. This dual approach provides local development flexibility with production-ready Anvil Data Files delivery.</p>
+    
+    <h3>Current Challenge:</h3>
+    <ul>
+      <li>🔧 <strong>Multiple GitHub Repos:</strong> Need to refactor several repositories</li>
+      <li>🔧 <strong>Anvil Uplink Learning:</strong> Still figuring out uplink library integration</li>
+      <li>🔧 <strong>Development Efficiency:</strong> Want to work with local copies during development</li>
+      <li>🔧 <strong>Production Ready:</strong> Need Anvil Data Files for production deployment</li>
+    </ul>
+    
+    <h3>Solution: Dual Data Files Strategy</h3>
+    <ul>
+      <li>✅ <strong>Local Development:</strong> `data_files/` folder with local copies for GitHub refactoring</li>
+      <li>✅ <strong>Production Deployment:</strong> Anvil Data Files for CDN-like delivery</li>
+      <li>✅ <strong>Future Integration:</strong> Seamless uplink connection when ready</li>
+      <li>✅ <strong>Version Control:</strong> Git ignores local files except requirements.txt</li>
+    </ul>
+  </div>
+  
+  <div class="folder-structure">
+    <h2>📁 Folder Structure & Git Configuration</h2>
+    
+    <h3>Local Development Structure:</h3>
+    <pre><code>_COPOL/
+├── data_files/                       # Local development workspace
+│   ├── requirements.txt             # ✅ Tracked in git
+│   ├── gsap.min.js                  # ❌ Ignored by git
+│   ├── phaser.min.js                # ❌ Ignored by git
+│   ├── three.min.js                 # ❌ Ignored by git
+│   ├── chart.min.js                 # ❌ Ignored by git
+│   └── custom-bundles/              # ❌ Ignored by git
+│       ├── gsap-threejs-bundle.js
+│       └── phaser-gsap-bundle.js
+├── server_code/                      # ✅ All tracked in git
+│   ├── library_manager.py
+│   ├── gsap_wrappers.py
+│   └── data_files_analyzer.py
+└── .gitignore                       # ✅ Tracks requirements.txt only</code></pre>
+    
+    <h3>Git Configuration (.gitignore):</h3>
+    <pre><code># Data Files - ignore all contents except requirements.txt
+data_files/*
+!data_files/requirements.txt</code></pre>
+    
+    <h3>Benefits of This Approach:</h3>
+    <ul>
+      <li>✅ <strong>GitHub Repo Clean:</strong> Only requirements.txt tracked, no large JS files</li>
+      <li>✅ <strong>Local Development:</strong> Full access to all files during development</li>
+      <li>✅ <strong>Easy Refactoring:</strong> Can work with multiple repos without conflicts</li>
+      <li>✅ <strong>Production Ready:</strong> Clear separation between dev and prod files</li>
+    </ul>
+  </div>
+  
+  <div class="development-workflow">
+    <h2>🔄 Development Workflow</h2>
+    
+    <h3>Phase 1: Local Development (Current)</h3>
+    <ol>
+      <li><strong>Download Libraries:</strong> Place JavaScript libraries in `data_files/`</li>
+      <li><strong>Update Requirements:</strong> Add new packages to `requirements.txt`</li>
+      <li><strong>Develop Locally:</strong> Use local copies for testing and development</li>
+      <li><strong>Refactor Repos:</strong> Work across multiple GitHub repositories</li>
+      <li><strong>Test Integration:</strong> Verify functionality with local files</li>
+    </ol>
+    
+    <h3>Phase 2: Production Deployment</h3>
+    <ol>
+      <li><strong>Upload to Anvil:</strong> Copy files from `data_files/` to Anvil Data Files</li>
+      <li><strong>Update Wrappers:</strong> Modify wrapper functions to use Anvil Data Files URLs</li>
+      <li><strong>Test Production:</strong> Verify CDN-like delivery works correctly</li>
+      <li><strong>Deploy:</strong> Push changes to production Anvil app</li>
+    </ol>
+    
+    <h3>Phase 3: Future Uplink Integration</h3>
+    <ol>
+      <li><strong>Learn Uplink:</strong> Master Anvil's uplink library integration</li>
+      <li><strong>Create Sync Script:</strong> Automate local → Anvil Data Files synchronization</li>
+      <li><strong>Implement Uplink:</strong> Direct integration between local dev and Anvil production</li>
+      <li><strong>Optimize Workflow:</strong> Streamline development to production pipeline</li>
+    </ol>
+  </div>
+  
+  <div class="requirements-management">
+    <h2>📦 Requirements Management</h2>
+    
+    <h3>requirements.txt Purpose:</h3>
+    <ul>
+      <li>✅ <strong>Package Registry:</strong> Single source of truth for all required packages</li>
+      <li>✅ <strong>Version Tracking:</strong> Document which versions are needed</li>
+      <li>✅ <strong>Git Integration:</strong> Tracked in git for team collaboration</li>
+      <li>✅ <strong>Documentation:</strong> Clear list of dependencies for the project</li>
+    </ul>
+    
+    <h3>Current Requirements:</h3>
+    <pre><code># Core JavaScript Libraries
+gsap
+phaser
+three
+chart.js
+d3
+
+# Python Dependencies (for server-side processing)
+stripe
+runpod
+
+# Additional Libraries (planned for future implementation)
+# These are documented in the roadmap but not yet implemented
+# - Turn.js (for book-like interfaces)
+# - ComfyUI integration libraries
+# - Additional visualization libraries</code></pre>
+    
+    <h3>Adding New Requirements:</h3>
+    <ol>
+      <li><strong>Download Library:</strong> Get the JavaScript library file</li>
+      <li><strong>Place in data_files/:</strong> Add to local development folder</li>
+      <li><strong>Update requirements.txt:</strong> Add package name to the list</li>
+      <li><strong>Commit Changes:</strong> Only requirements.txt gets committed to git</li>
+      <li><strong>Upload to Anvil:</strong> When ready for production</li>
+    </ol>
+  </div>
+  
+  <div class="migration-strategy">
+    <h2>🔄 Migration Strategy: Local → Anvil</h2>
+    
+    <h3>Manual Migration Process:</h3>
+    <div class="migration-steps">
+      <div class="step">
+        <h4>Step 1: Prepare Local Files</h4>
+        <pre><code># Ensure all files are in data_files/
+ls data_files/
+# gsap.min.js, phaser.min.js, three.min.js, etc.</code></pre>
+      </div>
+      
+      <div class="step">
+        <h4>Step 2: Upload to Anvil Data Files</h4>
+        <pre><code># In Anvil IDE:
+# 1. Go to Data Files section
+# 2. Upload each .js file from data_files/
+# 3. Verify files are accessible via anvil.media.from_file()</code></pre>
+      </div>
+      
+      <div class="step">
+        <h4>Step 3: Update Wrapper Functions</h4>
+        <pre><code># In server_code/library_manager.py
+@anvil.server.callable
+def get_library_url(self, library_name: str) -> str:
+    """Get Data Files URL for a specific library"""
+    return anvil.media.from_file(self.libraries[library_name]['file'])</code></pre>
+      </div>
+      
+      <div class="step">
+        <h4>Step 4: Test Production</h4>
+        <pre><code># Verify CDN-like delivery works
+# Test all library integrations
+# Confirm performance improvements</code></pre>
+      </div>
+    </div>
+    
+    <h3>Future Automated Migration:</h3>
+    <ul>
+      <li>⏳ <strong>Uplink Integration:</strong> Direct connection between local and Anvil</li>
+      <li>⏳ <strong>Sync Scripts:</strong> Automated upload and synchronization</li>
+      <li>⏳ <strong>Version Management:</strong> Track and update library versions</li>
+      <li>⏳ <strong>Deployment Pipeline:</strong> CI/CD integration for seamless updates</li>
+    </ul>
+  </div>
+  
+  <div class="benefits-analysis">
+    <h2>💡 Benefits Analysis</h2>
+    
+    <h3>Immediate Benefits:</h3>
+    <ul>
+      <li>✅ <strong>GitHub Repo Efficiency:</strong> Clean repositories without large JS files</li>
+      <li>✅ <strong>Local Development:</strong> Full access to all files during development</li>
+      <li>✅ <strong>Multi-Repo Refactoring:</strong> Can work across multiple repositories</li>
+      <li>✅ <strong>Version Control:</strong> Clear separation of tracked vs ignored files</li>
+    </ul>
+    
+    <h3>Development Benefits:</h3>
+    <ul>
+      <li>✅ <strong>Flexibility:</strong> Can experiment with different library versions locally</li>
+      <li>✅ <strong>Offline Work:</strong> Don't need Anvil connection for development</li>
+      <li>✅ <strong>Testing:</strong> Can test with local copies before production upload</li>
+      <li>✅ <strong>Documentation:</strong> requirements.txt serves as package documentation</li>
+    </ul>
+    
+    <h3>Production Benefits:</h3>
+    <ul>
+      <li>✅ <strong>CDN Performance:</strong> Anvil Data Files provide optimized delivery</li>
+      <li>✅ <strong>Unlimited Storage:</strong> No file size limitations in Anvil</li>
+      <li>✅ <strong>Global Distribution:</strong> Potential edge location delivery</li>
+      <li>✅ <strong>Better Caching:</strong> Proper HTTP cache headers</li>
+    </ul>
+  </div>
+  
+  <div class="next-steps">
+    <h2>🎯 Next Steps</h2>
+    
+    <h3>Immediate Actions:</h3>
+    <ol>
+      <li>✅ <strong>Create data_files/ folder</strong> - Completed</li>
+      <li>✅ <strong>Create requirements.txt</strong> - Completed</li>
+      <li>✅ <strong>Update .gitignore</strong> - Completed</li>
+      <li>✅ <strong>Update documentation</strong> - Completed</li>
+    </ol>
+    
+    <h3>Next Development Steps:</h3>
+    <ol>
+      <li>📥 <strong>Download JavaScript Libraries:</strong> Get GSAP, Phaser, Three.js, Chart.js files</li>
+      <li>📁 <strong>Place in data_files/:</strong> Organize files in local development folder</li>
+      <li>🔧 <strong>Update Library Manager:</strong> Modify wrapper functions for local testing</li>
+      <li>🧪 <strong>Test Local Integration:</strong> Verify functionality with local files</li>
+      <li>📚 <strong>Continue GitHub Refactoring:</strong> Work across multiple repositories</li>
+    </ol>
+    
+    <h3>Future Integration Steps:</h3>
+    <ol>
+      <li>📚 <strong>Learn Anvil Uplink:</strong> Master uplink library integration</li>
+      <li>🔄 <strong>Create Sync Scripts:</strong> Automate local → Anvil synchronization</li>
+      <li>🚀 <strong>Implement Production:</strong> Upload to Anvil Data Files</li>
+      <li>⚡ <strong>Optimize Performance:</strong> Leverage CDN-like delivery benefits</li>
+    </ol>
+  </div>
+  
+  <div class="summary">
+    <h2>📝 Summary</h2>
+    <p>This dual Data Files strategy provides the perfect balance between development flexibility and production performance:</p>
+    
+    <ul>
+      <li>✅ <strong>Local Development:</strong> Full access to files for GitHub repo refactoring</li>
+      <li>✅ <strong>Clean Git Repos:</strong> Only requirements.txt tracked, no large files</li>
+      <li>✅ <strong>Production Ready:</strong> Clear path to Anvil Data Files deployment</li>
+      <li>✅ <strong>Future Proof:</strong> Prepared for uplink integration when ready</li>
+      <li>✅ <strong>Flexible Workflow:</strong> Can work offline and across multiple repositories</li>
+    </ul>
+    
+    <div class="highlight-box">
+      <strong>Ready to start GitHub repo refactoring with local data_files workspace! 🚀</strong>
+    </div>
+  </div>
+</div>
+
+<style>
+.data-files-strategy {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+}
+
+.breadcrumb-nav {
+  background: #f8f9fa;
+  padding: 10px 15px;
+  border-radius: 5px;
+  margin-bottom: 15px;
+  font-size: 14px;
+}
+
+.breadcrumb-nav a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+.breadcrumb-nav a:hover {
+  text-decoration: underline;
+}
+
+.page-nav {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  padding: 15px;
+  background: #e9ecef;
+  border-radius: 8px;
+}
+
+.nav-btn {
+  padding: 10px 20px;
+  background: #007bff;
+  color: white;
+  text-decoration: none;
+  border-radius: 5px;
+  transition: background 0.3s;
+}
+
+.nav-btn:hover {
+  background: #0056b3;
+}
+
+.strategy-overview, .folder-structure, .development-workflow, .requirements-management,
+.migration-strategy, .benefits-analysis, .next-steps, .summary {
+  background: white;
+  padding: 20px;
+  margin-bottom: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.migration-steps {
+  margin-top: 20px;
+}
+
+.step {
+  background: #f8f9fa;
+  padding: 15px;
+  margin-bottom: 15px;
+  border-radius: 5px;
+  border-left: 4px solid #007bff;
+}
+
+.highlight-box {
+  background: #e7f3ff;
+  border: 1px solid #007bff;
+  padding: 15px;
+  border-radius: 5px;
+  margin-top: 15px;
+  text-align: center;
+}
+
+h1, h2, h3 {
+  color: #333;
+}
+
+ul, ol {
+  padding-left: 20px;
+}
+
+li {
+  margin-bottom: 8px;
+}
+
+code {
+  background: #f8f9fa;
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-family: 'Courier New', monospace;
+}
+
+pre {
+  background: #f8f9fa;
+  padding: 15px;
+  border-radius: 5px;
+  overflow-x: auto;
+  border-left: 4px solid #007bff;
+}
+
+pre code {
+  background: none;
+  padding: 0;
+}
+</style>

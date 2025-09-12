@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>COPOL Demo Library</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; line-height: 1.6; }
+        .demo-header { background: #f0f8ff; padding: 20px; border-radius: 8px; margin-bottom: 20px; }
+        .demo-section { margin: 20px 0; padding: 15px; border-left: 4px solid #007acc; background: #f9f9f9; }
+        .demo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin: 20px 0; }
+        .demo-card { background: white; border: 1px solid #ddd; border-radius: 8px; padding: 15px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .demo-card h3 { margin-top: 0; color: #007acc; }
+        .status-working { color: #28a745; font-weight: bold; }
+        .status-broken { color: #dc3545; font-weight: bold; }
+        .demo-links { background: #d4edda; padding: 15px; border-radius: 5px; margin: 10px 0; }
+        .code-block { background: #f4f4f4; padding: 10px; border-radius: 4px; font-family: monospace; margin: 10px 0; }
+        h1, h2, h3 { color: #333; }
+        h2 { border-bottom: 2px solid #007acc; padding-bottom: 5px; }
+        .package-link { display: inline-block; background: #007acc; color: white; padding: 8px 15px; text-decoration: none; border-radius: 4px; margin: 5px; }
+        .package-link:hover { background: #0056b3; }
+    </style>
+</head>
+<body>
+    <div class="demo-header">
+        <h1>🎯 COPOL Demo Library</h1>
+        <p><strong>Purpose:</strong> Centralized collection of working demos for all JavaScript packages integrated into COPOL</p>
+        <p><strong>Status:</strong> <span class="status-working">✅ ACTIVE</span></p>
+        <p><strong>Last Updated:</strong> September 12, 2025</p>
+    </div>
+
+    <div class="demo-section">
+        <h2>📦 Available Packages</h2>
+        <div class="demo-grid">
+            <div class="demo-card">
+                <h3>📝 Xonomy XML Editor</h3>
+                <p><strong>Status:</strong> <span class="status-working">✅ WORKING</span></p>
+                <p>Web-based, schema-driven XML editor with context menus</p>
+                <div class="demo-links">
+                    <h4>Live Demos:</h4>
+                    <ul>
+                        <li><a href="http://localhost:8082/xonomy-minimal-demo.html" target="_blank">Main Demo</a> - Simple, COBOL, MusicXML</li>
+                        <li><a href="http://localhost:8082/xonomy-working-demo.html" target="_blank">Advanced Demo</a> - Full features</li>
+                    </ul>
+                </div>
+                <a href="packages/xonomy.html" class="package-link">📚 Package Documentation</a>
+            </div>
+
+            <div class="demo-card">
+                <h3>🎨 ComfyUI Integration</h3>
+                <p><strong>Status:</strong> <span class="status-broken">🚧 PLANNED</span></p>
+                <p>Node-based AI image generation workflow editor</p>
+                <div class="demo-links">
+                    <h4>Coming Soon:</h4>
+                    <ul>
+                        <li>ComfyUI workflow editor demo</li>
+                        <li>Custom node examples</li>
+                        <li>JSON workflow management</li>
+                    </ul>
+                </div>
+                <a href="#" class="package-link" style="background: #6c757d;">📚 Documentation (Planned)</a>
+            </div>
+
+            <div class="demo-card">
+                <h3>🔧 Future Packages</h3>
+                <p><strong>Status:</strong> <span class="status-broken">🚧 PLANNED</span></p>
+                <p>Additional JavaScript packages for COPOL integration</p>
+                <div class="demo-links">
+                    <h4>Potential Additions:</h4>
+                    <ul>
+                        <li>Code editors (Monaco, CodeMirror)</li>
+                        <li>Data visualization libraries</li>
+                        <li>Chart and graph libraries</li>
+                        <li>Form builders and validators</li>
+                    </ul>
+                </div>
+                <a href="#" class="package-link" style="background: #6c757d;">📚 Documentation (Planned)</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="demo-section">
+        <h2>🚀 Quick Start</h2>
+        <div class="demo-links">
+            <h3>Start Local Development Server:</h3>
+            <div class="code-block">
+# Navigate to data_files directory
+cd /Users/oscar/Documents/COPOL/_COPOL/data_files
+
+# Start HTTP server
+python3 -m http.server 8082
+
+# Visit demos at:
+# http://localhost:8082/xonomy-minimal-demo.html
+# http://localhost:8082/xonomy-working-demo.html
+            </div>
+        </div>
+    </div>
+
+    <div class="demo-section">
+        <h2>📁 File Structure</h2>
+        <div class="code-block">
+COPOL/
+├── data_files/                    # Demo files and assets
+│   ├── xonomy-minimal-demo.html   # Main Xonomy demo
+│   ├── xonomy-working-demo.html   # Advanced Xonomy demo
+│   ├── xonomy.js                  # Xonomy library
+│   ├── xonomy.css                 # Xonomy styles
+│   └── *.gif, *.png              # Xonomy assets
+├── theme/assets/packages/         # Package documentation
+│   ├── xonomy.html               # Xonomy documentation
+│   └── [future packages]        # Other package docs
+└── README.md                     # Project overview
+        </div>
+    </div>
+
+    <div class="demo-section">
+        <h2>🔧 Development Workflow</h2>
+        <ol>
+            <li><strong>Download Package:</strong> Add JavaScript package to data_files</li>
+            <li><strong>Create Demo:</strong> Build working demo HTML file</li>
+            <li><strong>Test Integration:</strong> Ensure it works with Anvil.works</li>
+            <li><strong>Document Package:</strong> Create documentation in packages/</li>
+            <li><strong>Update Library:</strong> Add to this demo library index</li>
+            <li><strong>Commit & Push:</strong> Save to Anvil repository</li>
+        </ol>
+    </div>
+
+    <div class="demo-section">
+        <h2>📚 Documentation Standards</h2>
+        <p><strong>Each package should have:</strong></p>
+        <ul>
+            <li>✅ <strong>Working demo</strong> with clear examples</li>
+            <li>✅ <strong>Package documentation</strong> in packages/ directory</li>
+            <li>✅ <strong>File structure</strong> and dependencies listed</li>
+            <li>✅ <strong>Integration guide</strong> for Anvil.works</li>
+            <li>✅ <strong>Known issues</strong> and solutions documented</li>
+            <li>✅ <strong>Maintenance records</strong> and version tracking</li>
+        </ul>
+    </div>
+
+    <div class="demo-section">
+        <h2>🎯 Integration Goals</h2>
+        <p><strong>For Anvil.works Integration:</strong></p>
+        <ul>
+            <li>✅ <strong>Custom HTML Forms:</strong> Embed JavaScript packages</li>
+            <li>✅ <strong>Server Functions:</strong> Python backend processing</li>
+            <li>✅ <strong>Data Pipeline:</strong> JavaScript ↔ Python communication</li>
+            <li>✅ <strong>Package Management:</strong> Centralized documentation</li>
+            <li>✅ <strong>Demo Library:</strong> Working examples for each package</li>
+        </ul>
+    </div>
+
+    <div class="demo-section">
+        <h2>🔄 Maintenance</h2>
+        <p><strong>Last Updated:</strong> September 12, 2025</p>
+        <ul>
+            <li>✅ Created Xonomy package integration</li>
+            <li>✅ Built demo library system</li>
+            <li>✅ Established documentation standards</li>
+            <li>✅ Prepared for ComfyUI integration</li>
+        </ul>
+    </div>
+</body>
+</html>
