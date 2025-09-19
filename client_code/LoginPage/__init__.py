@@ -34,3 +34,7 @@ class LoginPage(LoginPageTemplate):
   def button_1_click(self, **event_args):
     """This method is called when the component is clicked."""
     open_form('_C.Help')
+
+  def button_2_click(self, **event_args):
+    """This method is called when the component is clicked."""
+    open_form('_C.music_xml')

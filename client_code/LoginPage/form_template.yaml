@@ -15,10 +15,11 @@ components:
           margin: ['10', null, null, null]
         text: Login
       type: form:dep_gqlhr7sei7ys7:_Components.Button
-    - layout_properties: {slot: card-content-container-slot}
-      name: outlined_button_1
-      properties: {role: filled-button, text: Music XML}
-      type: Button
+    - event_bindings: {click: button_2_click}
+      layout_properties: {slot: card-content-container-slot}
+      name: button_2
+      properties: {align: center, text: Music XML}
+      type: form:dep_gqlhr7sei7ys7:_Components.Button
     - event_bindings: {click: button_1_click}
       layout_properties: {slot: card-content-container-slot}
       name: button_1
