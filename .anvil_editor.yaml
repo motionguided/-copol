@@ -1,9 +1,30 @@
 unique_ids:
   assets:
     dashboard.html: W5TFPYSBKKMJBEKQMSYBK5ANFLPZPHNW
+    data-files-strategy.html: PRDEGJY6LOY2MRZKZFPKP5Z6ERP5K7RC
+    demo-library.html: ONOX5UZ3UMW6AYK7DNBJ3HWG75YJ4RQX
     getting-started.html: RG3UIUJO22Q4GGO2TJ65LS5VOWUMCFJP
     implementation-guide.html: ZFXXXK5PYSJ7XDLTXOLNFSF3WLGVFYFQ
     index.html: SPLTHSOT5PAHA6OB3OBIMSQVGVYLKPD6
+    packages/xonomy.html: I3ERZH2NC5HKQYOYAPSJWRVMQT5JN75T
+    platformer_fully_designed_with_scene_editor/static/assets/Background/Volcano Level Set_Background - Layer 00.png: PW2ILJRROCHF2EDG3CEFUZXZL73Q5GWT
+    platformer_fully_designed_with_scene_editor/static/assets/FufuSuperDino.png: X3R5OQOQM6T5BNWNZ36C7Z25JE7UBUED
+    platformer_fully_designed_with_scene_editor/static/assets/animations.json: QF3XGC3HL2W72TSPSHBBVDTHJQSAWMVJ
+    platformer_fully_designed_with_scene_editor/static/assets/asset-pack.json: JA3FTC7NVGI7URNBAD7ETVQXMSFMDQR4
+    platformer_fully_designed_with_scene_editor/static/assets/atlas/player-0.png: MVZLPDKNUN2DP3OH7MBHHIS34URPSMOV
+    platformer_fully_designed_with_scene_editor/static/assets/atlas/player.json: H4XPL6N6K2WMULTVF3DKJECEQRKRNZDN
+    platformer_fully_designed_with_scene_editor/static/assets/atlas/player.png: GCIGRXN6RMOZDNV6EQIXJNSFKJL4AZ22
+    platformer_fully_designed_with_scene_editor/static/assets/atlas/ui.json: KZMWLWWVMNOT5ZMJUL4B2GPIF2MVC5WW
+    platformer_fully_designed_with_scene_editor/static/assets/atlas/ui.png: RIRXZXSV3LR23OU2TLRRRXHEQYS56DNS
+    platformer_fully_designed_with_scene_editor/static/assets/atlas/volcano-0.png: 52GBMBB4AUUMVWZX3RSZ7ZQMYXBLYN63
+    platformer_fully_designed_with_scene_editor/static/assets/atlas/volcano.json: SJ6P3TQW4BGJZZYD6A7QWY5ZJVLI5IQZ
+    platformer_fully_designed_with_scene_editor/static/assets/atlas/volcano.png: SEUUTNQFIBSC3CQ2NDZ4UCM5BP4IZCM4
+    platformer_fully_designed_with_scene_editor/static/assets/dino.png: DACFAE6IBPMQ76ELOYISUJWSLERJV3YD
+    platformer_fully_designed_with_scene_editor/static/assets/guapen.png: NDF6WHMZSMLHF65JGFC3VKC73FBHP7DF
+    platformer_fully_designed_with_scene_editor/static/assets/preload-asset-pack.json: 5WRIGUNWKB6APLKWALHIHJRIDFR2VF3P
+    platformer_fully_designed_with_scene_editor/static/publicroot: YFMT75NEHPWK4UOIOS2LDBPBNBCL4UNE
+    platformer_fully_designed_with_scene_editor/test.html: MUKHNEPCQGXMCUF5534BGWCAPJGMN2HC
+    platformer_fully_designed_with_scene_editor/volcano-game.js: CP6SCR675ARWMZAQ3VEWZZBN7V3MPCTP
     quick-reference.html: WIFE7FZC4LIMJSTYAVTOUPH35KEXNA3G
     roadmap-features.html: ASOUJ2RF6ZIKQ3SQLEWIHORCW7FQ5TFD
     theme.css: SN3X4TDB4P3RZGACFTNERZ5SCAYITUYT
@@ -18,6 +39,7 @@ unique_ids:
     StripePricing: '1721834618690651542658275.706'
     _C.CherryPod: '1757345935292789548427057.6895'
     _C.Help: '1757526389833212675422592.9235'
+    _C.music_xml: '1758270192665937411610661.6462'
   modules:
     _C: '1757268979390859612369864.0643'
     user_permissions: '1721839019330205569959987.51782'
