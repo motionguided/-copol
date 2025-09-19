@@ -36,6 +36,108 @@
     </div>
 
     <div class="section">
+        <h2>🚀 SaxonJS + Xonomy Hybrid Architecture</h2>
+        <p><strong>Why Our SaxonJS Examples Collection is Incredibly Valuable:</strong></p>
+        
+        <h3>🎯 The Hybrid Approach:</h3>
+        <p>Our goal is to combine <strong>Xonomy's user-friendly interface</strong> with <strong>SaxonJS's powerful validation and processing</strong>:</p>
+        <ul>
+            <li><strong>Xonomy</strong> - Handles 80% of the work (user interface, visual editing, menus)</li>
+            <li><strong>SaxonJS</strong> - Handles 20% of the work (validation, XSD processing, complex transformations)</li>
+        </ul>
+
+        <h3>📚 What We Can Learn from Each SaxonJS Example:</h3>
+        
+        <h4>🔧 Core Learning Examples:</h4>
+        <ul>
+            <li><strong>SaxonJS-Tutorial-2021</strong> - Progressive learning path from basic setup to complex applications</li>
+            <li><strong>helloWorldJS</strong> - Basic SaxonJS integration patterns for browser</li>
+            <li><strong>helloWorldNodeJS</strong> - Server-side SaxonJS integration for Anvil backend</li>
+        </ul>
+
+        <h4>🎮 Interactive UI Patterns:</h4>
+        <ul>
+            <li><strong>Game of Life</strong> - Real-time state updates and user interaction patterns</li>
+            <li><strong>I Ching</strong> - Random number generation, SVG rendering, and dynamic content</li>
+            <li><strong>Balisage2017</strong> - Interactive presentation controls and content switching</li>
+        </ul>
+
+        <h4>🏛️ Enterprise Integration:</h4>
+        <ul>
+            <li><strong>FedRAMP Automation</strong> - Government-grade XML validation workflows</li>
+            <li><strong>Saxon-Forms</strong> - Form validation patterns and error handling</li>
+            <li><strong>OSCAL</strong> - Complex XML schema handling and validation</li>
+        </ul>
+
+        <h4>📝 Content Processing:</h4>
+        <ul>
+            <li><strong>VerseEngineer/Versifier</strong> - Text processing and transformation patterns</li>
+            <li><strong>JATSCon2017</strong> - Academic publishing XML standards</li>
+            <li><strong>docuscope</strong> - Document analysis and processing</li>
+        </ul>
+
+        <h3>🔗 How These Examples Help Our Hybrid System:</h3>
+        
+        <h4>1. Validation Architecture:</h4>
+        <div class="code-block">
+// Pattern from FedRAMP example
+function validateXML(xmlContent, xsdSchema) {
+    let options = {
+        stylesheetLocation: "/validation/validate.sef.json",
+        sourceNode: xmlContent,
+        schemaLocation: xsdSchema
+    };
+    return SaxonJS.transform(options, "sync");
+}
+        </div>
+
+        <h4>2. Interactive Updates:</h4>
+        <div class="code-block">
+// Pattern from Game of Life example
+function updateXonomyWithValidation(results) {
+    if (results.errors.length > 0) {
+        highlightErrors(results.errors);
+    } else {
+        showSuccessMessage();
+    }
+}
+        </div>
+
+        <h4>3. Real-time Processing:</h4>
+        <div class="code-block">
+// Pattern from I Ching example
+function processUserInput(input) {
+    // SaxonJS processes complex XML transformations
+    let processed = SaxonJS.transform({
+        stylesheetLocation: "/process/transform.sef.json",
+        sourceNode: input
+    });
+    
+    // Xonomy updates the UI
+    updateXonomyDisplay(processed);
+}
+        </div>
+
+        <h3>🎯 Specific Benefits for Our MusicXML Editor:</h3>
+        <ul>
+            <li><strong>XSD Validation</strong> - Use FedRAMP patterns for MusicXML schema validation</li>
+            <li><strong>Interactive Menus</strong> - Use Game of Life patterns for real-time updates</li>
+            <li><strong>Complex Transformations</strong> - Use I Ching patterns for musical notation processing</li>
+            <li><strong>Error Handling</strong> - Use Saxon-Forms patterns for validation feedback</li>
+            <li><strong>Performance</strong> - Use Balisage2017 patterns for smooth user experience</li>
+        </ul>
+
+        <h3>📊 Technical Architecture Insights:</h3>
+        <ul>
+            <li><strong>SEF Files</strong> - Compiled XSLT for browser performance (from all examples)</li>
+            <li><strong>IXSL Extensions</strong> - Interactive XSLT for user events (from Game of Life, I Ching)</li>
+            <li><strong>Async Processing</strong> - Non-blocking validation (from FedRAMP)</li>
+            <li><strong>Error Reporting</strong> - Structured error handling (from Saxon-Forms)</li>
+            <li><strong>Dynamic Content</strong> - Real-time UI updates (from all interactive examples)</li>
+        </ul>
+    </div>
+
+    <div class="section">
         <h2>📁 File Structure</h2>
         <div class="file-list">
             <h3>Core Files (Required):</h3>
@@ -46,6 +148,42 @@
                 <li><code>plus.gif</code> - Collapse/expand icons</li>
                 <li><code>bullet_arrow_down.png</code> - UI elements</li>
                 <li><code>draghandle.gif</code> - Drag and drop handle</li>
+            </ul>
+            
+            <h3>SaxonJS Examples Collection (data_files/saxonjs-examples/):</h3>
+            <ul>
+                <li><strong>SaxonJS-Tutorial-2021/</strong> - Complete tutorial with 13 progressive exercises</li>
+                <li><strong>helloWorldJS/</strong> - Browser-based Hello World example</li>
+                <li><strong>helloWorldNodeJS/</strong> - Node.js Hello World example</li>
+                <li><strong>Saxon-Forms/</strong> - XForms implementation using XSLT 3.0</li>
+                <li><strong>XMLjellysandwich/</strong> - Advanced demos collection including:
+                    <ul>
+                        <li>Balisage2017 - Interactive web application demo</li>
+                        <li>Game of Life - Conway's Game of Life implementation</li>
+                        <li>I Ching - Chinese divination system with yarrow stick casting</li>
+                        <li>ApresMagritte - Art-related application</li>
+                        <li>EpigramMicrophone - Poetry/verse application</li>
+                        <li>VerseEngineer - Poetry processing</li>
+                        <li>Versifier - Verse generation</li>
+                        <li>JATSCon2017 - Academic publishing</li>
+                        <li>docuscope - Document analysis</li>
+                        <li>oscal - Open Security Controls Assessment Language</li>
+                        <li>turtles - Turtle graphics</li>
+                    </ul>
+                </li>
+                <li><strong>fedramp-automation/</strong> - Government validation system with SaxonJS integration</li>
+                <li><strong>saxonjs3/</strong> - SaxonJS 3.0.0-beta2 distribution</li>
+                <li><strong>saxon-js/</strong> - SaxonJS 2.7 distribution</li>
+            </ul>
+            
+            <h3>Missing Examples (To Download Later):</h3>
+            <ul>
+                <li><strong>"World clocks"</strong> - Live demo on SaxonJS website (requires "view page source")</li>
+                <li><strong>"Book list"</strong> - Sample application mentioned in documentation</li>
+                <li><strong>"Knight's tour"</strong> - Chess-related example</li>
+                <li><strong>"Cities list"</strong> - Geographic data example</li>
+                <li><strong>"Tangram"</strong> - Pieter Masereeuw demo from XML Prague 2017</li>
+                <li><strong>"Mastermind"</strong> - Pieter Masereeuw demo from XML Prague 2017</li>
             </ul>
             
             <h3>Working Demos:</h3>

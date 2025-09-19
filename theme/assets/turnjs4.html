@@ -1,0 +1,388 @@
+<div class="turnjs-demos">
+  <div class="breadcrumb-nav">
+    <a href="index.html">🏠 Home</a> > Turn.js Demos
+  </div>
+  
+  <div class="page-nav">
+    <a href="roadmap-features.html" class="nav-btn">← Roadmap Features</a>
+    <a href="index.html" class="nav-btn">Back to Home →</a>
+  </div>
+  
+  <h1>Turn.js Interactive Book Demos</h1>
+  
+  <div class="overview">
+    <h2>📚 Demo Collection Overview</h2>
+    <p><strong>Location:</strong> <code>/theme/assets/demos/turnjs4/</code></p>
+    <p>This directory contains interactive demos showcasing the <strong>Turn.js</strong> library - a JavaScript library that creates realistic book/magazine page-turning experiences using HTML5.</p>
+    
+    <h3>🎯 Available Demos</h3>
+    <div class="demo-list">
+      <div class="demo-item">
+        <h4>Xonomy Manual Demo</h4>
+        <p><strong>Path:</strong> <code>/theme/assets/demos/turnjs4/xonomy-manual/</code></p>
+        <p><strong>Description:</strong> Interactive book version of the complete Xonomy XML editor manual</p>
+        <p><strong>Features:</strong> 55 pages, zoom functionality, thumbnail navigation, keyboard controls</p>
+        <p><strong>Source:</strong> Xonomy manual images from <code>/data_files/xonomy-tools-master/documentation/xonomy_manual_images/</code></p>
+        <p><strong>Demo File:</strong> <a href="demos/turnjs4/xonomy-manual/index.html" target="_blank">Open Xonomy Manual Demo</a></p>
+      </div>
+    </div>
+  </div>
+  
+  <div class="turnjs-overview">
+    <h2>🚀 Turn.js Library Overview</h2>
+    <p><strong>Turn.js</strong> is a JavaScript library that creates realistic book/magazine page-turning experiences:</p>
+    
+    <h3>Core Features</h3>
+    <ul>
+      <li><strong>Realistic Page Turning</strong> - Smooth animations with physics-based page flipping</li>
+      <li><strong>Zoom Functionality</strong> - Magnify pages for better readability</li>
+      <li><strong>Multiple Navigation</strong> - Mouse, touch, keyboard, and thumbnail navigation</li>
+      <li><strong>Responsive Design</strong> - Works on desktop, tablet, and mobile devices</li>
+      <li><strong>URL Hash Support</strong> - Bookmarkable pages with browser history</li>
+      <li><strong>Customizable</strong> - Extensive configuration options for appearance and behavior</li>
+    </ul>
+    
+    <h3>Browser Compatibility</h3>
+    <ul>
+      <li><strong>Modern Browsers</strong> - Chrome, Firefox, Safari, Edge</li>
+      <li><strong>Mobile</strong> - iOS Safari, Android Chrome</li>
+      <li><strong>Legacy</strong> - IE8+ with HTML4 fallback</li>
+    </ul>
+  </div>
+  
+  <div class="source-libraries">
+    <h2>📚 Source Libraries</h2>
+    <p>Turn.js demos use libraries from <code>/data_files/turnjs4/</code>:</p>
+    
+    <h3>Core Files</h3>
+    <ul>
+      <li><code>turn.js</code> / <code>turn.min.js</code> - Main Turn.js library</li>
+      <li><code>zoom.js</code> / <code>zoom.min.js</code> - Zoom functionality</li>
+      <li><code>hash.js</code> - URL hash management</li>
+      <li><code>scissor.js</code> / <code>scissor.min.js</code> - Page cutting functionality</li>
+    </ul>
+    
+    <h3>Dependencies</h3>
+    <ul>
+      <li><code>jquery.min.1.7.js</code> - jQuery library</li>
+      <li><code>modernizr.2.5.3.min.js</code> - Feature detection</li>
+      <li><code>jgestures.min.js</code> - Touch gesture support</li>
+    </ul>
+    
+    <h3>HTML4 Fallback</h3>
+    <ul>
+      <li><code>turn.html4.js</code> / <code>turn.html4.min.js</code> - Legacy browser support</li>
+    </ul>
+  </div>
+  
+  <div class="creating-demos">
+    <h2>🎨 Creating New Turn.js Demos</h2>
+    
+    <h3>Directory Structure Pattern</h3>
+    <p>Each Turn.js demo should follow this structure:</p>
+    <pre><code>theme/assets/turnjs-demos/[demo-name]/
+├── index.html              # Main demo file
+├── pages/                  # Page images/content
+├── assets/                 # Demo-specific assets (optional)
+├── css/                    # Custom styles (optional)
+└── js/                     # Demo-specific JavaScript (optional)</code></pre>
+    
+    <h3>Required Files</h3>
+    <p>Copy these files from any existing demo:</p>
+    <ul>
+      <li><code>turn.js</code> and <code>turn.min.js</code></li>
+      <li><code>zoom.js</code> and <code>zoom.min.js</code></li>
+      <li><code>hash.js</code></li>
+      <li><code>jquery.min.1.7.js</code></li>
+      <li><code>modernizr.2.5.3.min.js</code></li>
+    </ul>
+    
+    <h3>Basic Turn.js Setup</h3>
+    <pre><code>// Initialize Turn.js
+$('.magazine').turn({
+    width: 922,           // Book width
+    height: 600,          // Book height
+    elevation: 50,        // 3D depth effect
+    gradients: true,      // Page gradients
+    autoCenter: true,     // Auto-center book
+    duration: 1000,       // Animation duration
+    direction: 'ltr',     // Left-to-right reading
+    acceleration: true,   // Smooth acceleration
+    shadows: true,        // Page shadows
+    hardPages: true,      // Realistic page behavior
+    pageNumbers: true     // Show page numbers
+});</code></pre>
+    
+    <h3>Image Requirements</h3>
+    <ul>
+      <li><strong>Format</strong> - JPG or PNG</li>
+      <li><strong>Size</strong> - Optimize for web (typically 800-1200px wide)</li>
+      <li><strong>Naming</strong> - Consistent naming pattern (e.g., <code>page_01.jpg</code>, <code>page_02.jpg</code>)</li>
+      <li><strong>Quality</strong> - High enough for readability when zoomed</li>
+    </ul>
+  </div>
+  
+  <div class="configuration-options">
+    <h2>🔧 Configuration Options</h2>
+    
+    <h3>Turn.js Options</h3>
+    <pre><code>{
+    width: 922,              // Book width in pixels
+    height: 600,             // Book height in pixels
+    elevation: 50,           // 3D depth effect
+    gradients: true,         // Page gradients
+    autoCenter: true,        // Auto-center book
+    duration: 1000,          // Animation duration (ms)
+    direction: 'ltr',        // 'ltr' or 'rtl'
+    acceleration: true,      // Smooth acceleration
+    shadows: true,           // Page shadows
+    hardPages: true,         // Realistic page behavior
+    pageNumbers: true,       // Show page numbers
+    turnCorners: true,       // Turn page corners
+    when: {                  // Event handlers
+        turning: function(event, page, view) { ... },
+        turned: function(event, page, view) { ... }
+    }
+}</code></pre>
+    
+    <h3>Zoom Options</h3>
+    <pre><code>// Zoom in
+$('.magazine').turn('zoom', 1.5);
+
+// Zoom out
+$('.magazine').turn('zoom', 1);</code></pre>
+  </div>
+  
+  <div class="documentation-resources">
+    <h2>📖 Documentation Resources</h2>
+    <ul>
+      <li><strong>Turn.js Official Site</strong> - <a href="http://www.turnjs.com/" target="_blank">http://www.turnjs.com/</a></li>
+      <li><strong>Turn.js Samples</strong> - <code>/data_files/turnjs4/samples/</code></li>
+      <li><strong>Turn.js API Docs</strong> - <code>/data_files/turnjs4/turnjs4-api-docs.pdf</code></li>
+      <li><strong>Turn.js Tutorial</strong> - <code>/data_files/turnjs4/tutorial.xml</code></li>
+    </ul>
+  </div>
+  
+  <div class="future-demo-ideas">
+    <h2>🎯 Future Demo Ideas</h2>
+    
+    <h3>Potential Turn.js Demos</h3>
+    <ul>
+      <li><strong>Technical Documentation</strong> - Convert PDF manuals to interactive books</li>
+      <li><strong>Photo Albums</strong> - Family photos with page-turning interface</li>
+      <li><strong>Magazine Layouts</strong> - News articles with realistic magazine feel</li>
+      <li><strong>Educational Content</strong> - Textbooks with interactive elements</li>
+      <li><strong>Portfolio Presentations</strong> - Professional portfolios with book interface</li>
+      <li><strong>Comic Books</strong> - Sequential art with page-turning navigation</li>
+      <li><strong>Catalogs</strong> - Product catalogs with zoom and navigation</li>
+      <li><strong>Reports</strong> - Business reports with professional presentation</li>
+    </ul>
+    
+    <h3>Content Sources</h3>
+    <ul>
+      <li><strong>PDF Conversion</strong> - Convert existing PDFs to page images</li>
+      <li><strong>Documentation</strong> - Technical manuals and guides</li>
+      <li><strong>Educational Materials</strong> - Textbooks and learning resources</li>
+      <li><strong>Marketing Materials</strong> - Brochures and catalogs</li>
+      <li><strong>Personal Projects</strong> - Photo albums and portfolios</li>
+    </ul>
+  </div>
+  
+  <div class="integration-copol">
+    <h2>🔗 Integration with COPOL Platform</h2>
+    <p>Turn.js demos integrate seamlessly with the COPOL platform:</p>
+    <ul>
+      <li><strong>Anvil Custom HTML</strong> - Embed Turn.js demos in Anvil forms</li>
+      <li><strong>Data Files Storage</strong> - Store page images in Anvil Data Files</li>
+      <li><strong>Server Functions</strong> - Handle page management and content updates</li>
+      <li><strong>User Permissions</strong> - Control access to different demo content</li>
+      <li><strong>Cross-Library Features</strong> - Combine with other JavaScript libraries</li>
+    </ul>
+  </div>
+  
+  <div class="development-guidelines">
+    <h2>📝 Development Guidelines</h2>
+    
+    <h3>File Organization</h3>
+    <ul>
+      <li><strong>One Directory Per Demo</strong> - Each demo gets its own subdirectory</li>
+      <li><strong>Consistent Naming</strong> - Use descriptive, lowercase-with-hyphens naming</li>
+      <li><strong>HTML Documentation</strong> - All documentation is in HTML format in <code>/theme/assets/</code></li>
+      <li><strong>Version Control</strong> - All demos are tracked in git</li>
+    </ul>
+    
+    <h3>Performance Considerations</h3>
+    <ul>
+      <li><strong>Image Optimization</strong> - Compress images for web delivery</li>
+      <li><strong>Lazy Loading</strong> - Load pages as needed</li>
+      <li><strong>Caching</strong> - Use appropriate cache headers</li>
+      <li><strong>Mobile Optimization</strong> - Ensure touch-friendly interface</li>
+    </ul>
+    
+    <h3>Accessibility</h3>
+    <ul>
+      <li><strong>Keyboard Navigation</strong> - Full keyboard support</li>
+      <li><strong>Screen Readers</strong> - Proper ARIA labels and structure</li>
+      <li><strong>High Contrast</strong> - Ensure readability in all modes</li>
+      <li><strong>Touch Targets</strong> - Adequate size for mobile interaction</li>
+    </ul>
+  </div>
+  
+  <div class="documentation-pattern">
+    <h2>📋 Documentation Pattern</h2>
+    <div class="important-note">
+      <h3>⚠️ Important Documentation Guidelines</h3>
+      <p><strong>This project follows a strict documentation pattern:</strong></p>
+      <ul>
+        <li><strong>Only One README.md</strong> - Located in the project root only</li>
+        <li><strong>HTML Documentation</strong> - All other documentation is in HTML format</li>
+        <li><strong>Location</strong> - HTML docs are stored in <code>/theme/assets/</code></li>
+        <li><strong>Integration</strong> - HTML docs can be embedded in Anvil forms</li>
+        <li><strong>Consistency</strong> - All demos and libraries follow this pattern</li>
+      </ul>
+    </div>
+    
+    <h3>Directory Structure Pattern</h3>
+    <p>Each JavaScript library from <code>/data_files/</code> gets a corresponding directory in <code>/theme/assets/demos/</code>:</p>
+    <pre><code>data_files/[library-name]/              # Source library files
+theme/assets/demos/[library-name]/       # Demo collection
+theme/assets/[library-name].html        # Main documentation (HTML)</code></pre>
+    
+    <h3>Examples</h3>
+    <ul>
+      <li><code>/data_files/turnjs4/</code> → <code>/theme/assets/demos/turnjs4/</code> + <code>/theme/assets/turnjs4.html</code></li>
+      <li><code>/data_files/xonomy-tools-master/</code> → <code>/theme/assets/demos/xonomy/</code> + <code>/theme/assets/packages/xonomy.html</code></li>
+      <li><code>/data_files/saxonjs-examples/</code> → <code>/theme/assets/demos/saxonjs/</code> + documentation in roadmap</li>
+    </ul>
+  </div>
+</div>
+
+<style>
+.turnjs-demos {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+}
+
+.breadcrumb-nav {
+  background: #f8f9fa;
+  padding: 10px 15px;
+  border-radius: 5px;
+  margin-bottom: 15px;
+  font-size: 14px;
+}
+
+.breadcrumb-nav a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+.breadcrumb-nav a:hover {
+  text-decoration: underline;
+}
+
+.page-nav {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  padding: 15px;
+  background: #e9ecef;
+  border-radius: 8px;
+}
+
+.nav-btn {
+  padding: 10px 20px;
+  background: #007bff;
+  color: white;
+  text-decoration: none;
+  border-radius: 5px;
+  transition: background 0.3s;
+}
+
+.nav-btn:hover {
+  background: #0056b3;
+}
+
+.overview, .turnjs-overview, .source-libraries, .creating-demos, 
+.configuration-options, .documentation-resources, .future-demo-ideas,
+.integration-copol, .development-guidelines, .documentation-pattern {
+  background: white;
+  padding: 20px;
+  margin-bottom: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.demo-list {
+  margin-top: 15px;
+}
+
+.demo-item {
+  background: #f8f9fa;
+  padding: 15px;
+  margin-bottom: 15px;
+  border-radius: 5px;
+  border-left: 4px solid #007bff;
+}
+
+.demo-item h4 {
+  margin-top: 0;
+  color: #007bff;
+}
+
+.important-note {
+  background: #fff3cd;
+  border: 1px solid #ffeaa7;
+  padding: 15px;
+  border-radius: 5px;
+  margin-bottom: 20px;
+}
+
+.important-note h3 {
+  color: #856404;
+  margin-top: 0;
+}
+
+h1, h2, h3 {
+  color: #333;
+}
+
+ul, ol {
+  padding-left: 20px;
+}
+
+li {
+  margin-bottom: 8px;
+}
+
+code {
+  background: #f8f9fa;
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-family: 'Courier New', monospace;
+}
+
+pre {
+  background: #f8f9fa;
+  padding: 15px;
+  border-radius: 5px;
+  overflow-x: auto;
+  border-left: 4px solid #007bff;
+}
+
+pre code {
+  background: none;
+  padding: 0;
+}
+
+a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+</style>

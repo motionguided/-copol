@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Xonomy Working Demo</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="xonomy.js"></script>
+    <link rel="stylesheet" href="xonomy.css">
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        #editor { border: 2px solid #ccc; min-height: 400px; padding: 10px; margin: 20px 0; }
+        .instructions { background: #e8f4fd; padding: 15px; border-radius: 5px; margin: 20px 0; }
+        button { margin: 5px; padding: 8px 15px; }
+    </style>
+</head>
+<body>
+    <h2>Xonomy Working Demo</h2>
+    
+    <div class="instructions">
+        <h3>How to Use Xonomy</h3>
+        <p><strong>Click on XML element names</strong> to see Xonomy's context menu.</p>
+        <p><em>This follows the exact same pattern as the original Xonomy example.</em></p>
+    </div>
+    
+    <div>
+        <button onclick="loadExample()">Load Example</button>
+        <button onclick="getXML()">Get XML</button>
+    </div>
+    
+    <div id="editor"></div>
+    
+    <div id="output" style="margin: 20px 0; padding: 10px; background: #f9f9f9; border-radius: 5px;"></div>
+
+    <script>
+        // Document specification following the original Xonomy pattern
+        var docSpec = {
+            elements: {
+                "root": {
+                    menu: [
+                        {caption: "Add person", action: function(jsMe) {
+                            var newPerson = {type: "element", name: "person", children: [
+                                {type: "element", name: "name", children: [{type: "text", text: ""}]},
+                                {type: "element", name: "age", children: [{type: "text", text: ""}]}
+                            ]};
+                            jsMe.appendChild(newPerson);
+                            Xonomy.changed();
+                        }}
+                    ]
+                },
+                "person": {
+                    menu: [
+                        {caption: "Add name", action: function(jsMe) {
+                            var newName = {type: "element", name: "name", children: [{type: "text", text: ""}]};
+                            jsMe.appendChild(newName);
+                            Xonomy.changed();
+                        }},
+                        {caption: "Add age", action: function(jsMe) {
+                            var newAge = {type: "element", name: "age", children: [{type: "text", text: ""}]};
+                            jsMe.appendChild(newAge);
+                            Xonomy.changed();
+                        }},
+                        {caption: "Remove person", action: Xonomy.deleteElement}
+                    ]
+                },
+                "name": {
+                    menu: [
+                        {caption: "Remove name", action: Xonomy.deleteElement}
+                    ],
+                    value: {asker: "Xonomy.askString"}
+                },
+                "age": {
+                    menu: [
+                        {caption: "Remove age", action: Xonomy.deleteElement}
+                    ],
+                    value: {asker: "Xonomy.askString"}
+                }
+            },
+            unknownElement: function(elName) {
+                return {
+                    menu: [{caption: "Delete", action: Xonomy.deleteElement}]
+                };
+            }
+        };
+
+        function loadExample() {
+            var xml = "<root><person><name>John</name><age>25</age></person></root>";
+            var editor = document.getElementById("editor");
+            
+            // Set Xonomy language
+            Xonomy.lang = "en";
+            
+            // Render with Xonomy
+            Xonomy.render(xml, editor, docSpec);
+            
+            document.getElementById("output").innerHTML = "Example loaded! Click on element names to see the context menu.";
+        }
+
+        function getXML() {
+            try {
+                var xml = Xonomy.harvest();
+                document.getElementById("output").innerHTML = "<pre>" + xml + "</pre>";
+            } catch (error) {
+                document.getElementById("output").innerHTML = "Error: " + error.message;
+            }
+        }
+
+        // Initialize when page loads
+        $(document).ready(function() {
+            loadExample();
+        });
+    </script>
+</body>
+</html>

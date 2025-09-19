@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Xonomy Minimal Working Demo</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="xonomy.js"></script>
+    <link rel="stylesheet" href="xonomy.css">
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        #editor { border: 2px solid #ccc; min-height: 400px; padding: 10px; margin: 20px 0; }
+        .instructions { background: #e8f4fd; padding: 15px; border-radius: 5px; margin: 20px 0; }
+        button { margin: 5px; padding: 8px 15px; }
+    </style>
+</head>
+<body>
+    <h2>Xonomy Minimal Working Demo</h2>
+    
+    <div class="instructions">
+        <h3>How to Use Xonomy</h3>
+        <p><strong>Click on XML element names</strong> to see Xonomy's context menu.</p>
+        <p><strong>Switch view modes:</strong> Use Nerd Mode (technical) or Laic Mode (user-friendly)</p>
+        <p><em>This demo includes Simple XML, COBOL XML, and MusicXML examples.</em></p>
+    </div>
+    
+    <div>
+        <button onclick="loadSimpleExample()">Load Simple Example</button>
+        <button onclick="loadCOBOLExample()">Load COBOL Example</button>
+        <button onclick="loadMusicXMLExample()">Load MusicXML Example</button>
+        <button onclick="getXML()">Get XML</button>
+    </div>
+    
+    <div style="margin: 10px 0; padding: 10px; background: #e8f4fd; border-radius: 5px;">
+        <h3>View Modes</h3>
+        <button onclick="switchToNerdMode()" id="nerdBtn">🔧 Nerd Mode</button>
+        <button onclick="switchToLaicMode()" id="laicBtn">👤 Laic Mode</button>
+        <p><em>Nerd Mode: Technical view with all XML details. Laic Mode: User-friendly view.</em></p>
+    </div>
+    
+    <div id="editor"></div>
+    
+    <div id="output" style="margin: 20px 0; padding: 10px; background: #f9f9f9; border-radius: 5px;"></div>
+
+    <script>
+        // Document specifications for different XML types
+        var simpleSpec = {
+            elements: {
+                "root": {
+                    menu: [
+                        {caption: "Add person", action: function(jsMe) {
+                            var newPerson = {type: "element", name: "person", children: [
+                                {type: "element", name: "name", children: [{type: "text", text: ""}]},
+                                {type: "element", name: "age", children: [{type: "text", text: ""}]}
+                            ]};
+                            jsMe.appendChild(newPerson);
+                            Xonomy.changed();
+                        }}
+                    ]
+                },
+                "person": {
+                    menu: [
+                        {caption: "Add name", action: function(jsMe) {
+                            var newName = {type: "element", name: "name", children: [{type: "text", text: ""}]};
+                            jsMe.appendChild(newName);
+                            Xonomy.changed();
+                        }},
+                        {caption: "Add age", action: function(jsMe) {
+                            var newAge = {type: "element", name: "age", children: [{type: "text", text: ""}]};
+                            jsMe.appendChild(newAge);
+                            Xonomy.changed();
+                        }},
+                        {caption: "Remove person", action: Xonomy.deleteElement}
+                    ]
+                },
+                "name": {
+                    menu: [
+                        {caption: "Remove name", action: Xonomy.deleteElement}
+                    ],
+                    value: {asker: "Xonomy.askString"}
+                },
+                "age": {
+                    menu: [
+                        {caption: "Remove age", action: Xonomy.deleteElement}
+                    ],
+                    value: {asker: "Xonomy.askString"}
+                }
+            }
+        };
+
+        var cobolSpec = {
+            elements: {
+                "COBOL_PROGRAM": {
+                    menu: [
+                        {caption: "Add IDENTIFICATION_DIVISION", action: function(jsMe) {
+                            var newDiv = {type: "element", name: "IDENTIFICATION_DIVISION", children: [
+                                {type: "element", name: "PROGRAM_ID", children: [{type: "text", text: ""}]}
+                            ]};
+                            jsMe.appendChild(newDiv);
+                            Xonomy.changed();
+                        }},
+                        {caption: "Add DATA_DIVISION", action: function(jsMe) {
+                            var newDiv = {type: "element", name: "DATA_DIVISION", children: [
+                                {type: "element", name: "WORKING_STORAGE_SECTION", children: []}
+                            ]};
+                            jsMe.appendChild(newDiv);
+                            Xonomy.changed();
+                        }},
+                        {caption: "Add PROCEDURE_DIVISION", action: function(jsMe) {
+                            var newDiv = {type: "element", name: "PROCEDURE_DIVISION", children: []};
+                            jsMe.appendChild(newDiv);
+                            Xonomy.changed();
+                        }}
+                    ]
+                },
+                "IDENTIFICATION_DIVISION": {
+                    menu: [
+                        {caption: "Add PROGRAM_ID", action: function(jsMe) {
+                            var newId = {type: "element", name: "PROGRAM_ID", children: [{type: "text", text: ""}]};
+                            jsMe.appendChild(newId);
+                            Xonomy.changed();
+                        }},
+                        {caption: "Remove IDENTIFICATION_DIVISION", action: Xonomy.deleteElement}
+                    ]
+                },
+                "DATA_DIVISION": {
+                    menu: [
+                        {caption: "Add WORKING_STORAGE_SECTION", action: function(jsMe) {
+                            var newSection = {type: "element", name: "WORKING_STORAGE_SECTION", children: []};
+                            jsMe.appendChild(newSection);
+                            Xonomy.changed();
+                        }},
+                        {caption: "Remove DATA_DIVISION", action: Xonomy.deleteElement}
+                    ]
+                },
+                "WORKING_STORAGE_SECTION": {
+                    menu: [
+                        {caption: "Add VARIABLE", action: function(jsMe) {
+                            var newVar = {type: "element", name: "VARIABLE", children: [], attributes: [
+                                {type: "attribute", name: "name", value: ""},
+                                {type: "attribute", name: "type", value: "PIC"},
+                                {type: "attribute", name: "value", value: "9(3)"}
+                            ]};
+                            jsMe.appendChild(newVar);
+                            Xonomy.changed();
+                        }},
+                        {caption: "Remove WORKING_STORAGE_SECTION", action: Xonomy.deleteElement}
+                    ]
+                },
+                "PROCEDURE_DIVISION": {
+                    menu: [
+                        {caption: "Add PERFORM_STATEMENT", action: function(jsMe) {
+                            var newStmt = {type: "element", name: "PERFORM_STATEMENT", children: [{type: "text", text: ""}]};
+                            jsMe.appendChild(newStmt);
+                            Xonomy.changed();
+                        }},
+                        {caption: "Remove PROCEDURE_DIVISION", action: Xonomy.deleteElement}
+                    ]
+                },
+                "PROGRAM_ID": {
+                    menu: [
+                        {caption: "Remove PROGRAM_ID", action: Xonomy.deleteElement}
+                    ],
+                    value: {asker: "Xonomy.askString"}
+                },
+                "VARIABLE": {
+                    menu: [
+                        {caption: "Remove VARIABLE", action: Xonomy.deleteElement}
+                    ],
+                    attributes: {
+                        "name": {asker: "Xonomy.askString"},
+                        "type": {asker: "Xonomy.askString"},
+                        "value": {asker: "Xonomy.askString"}
+                    }
+                },
+                "PERFORM_STATEMENT": {
+                    menu: [
+                        {caption: "Remove PERFORM_STATEMENT", action: Xonomy.deleteElement}
+                    ],
+                    value: {asker: "Xonomy.askString"}
+                }
+            }
+        };
+
+        var musicXMLSpec = {
+            elements: {
+                "score-partwise": {
+                    menu: [
+                        {caption: "Add part", action: function(jsMe) {
+                            var newPart = {type: "element", name: "part", children: [
+                                {type: "element", name: "measure", children: [
+                                    {type: "element", name: "note", children: [
+                                        {type: "element", name: "pitch", children: [
+                                            {type: "element", name: "step", children: [{type: "text", text: "C"}]},
+                                            {type: "element", name: "octave", children: [{type: "text", text: "4"}]}
+                                        ]},
+                                        {type: "element", name: "duration", children: [{type: "text", text: "4"}]},
+                                        {type: "element", name: "type", children: [{type: "text", text: "quarter"}]}
+                                    ]}
+                                ]}
+                            ]};
+                            jsMe.appendChild(newPart);
+                            Xonomy.changed();
+                        }}
+                    ]
+                },
+                "part": {
+                    menu: [
+                        {caption: "Add measure", action: function(jsMe) {
+                            var newMeasure = {type: "element", name: "measure", children: []};
+                            jsMe.appendChild(newMeasure);
+                            Xonomy.changed();
+                        }},
+                        {caption: "Remove part", action: Xonomy.deleteElement}
+                    ]
+                },
+                "measure": {
+                    menu: [
+                        {caption: "Add note", action: function(jsMe) {
+                            var newNote = {type: "element", name: "note", children: [
+                                {type: "element", name: "pitch", children: [
+                                    {type: "element", name: "step", children: [{type: "text", text: "C"}]},
+                                    {type: "element", name: "octave", children: [{type: "text", text: "4"}]}
+                                ]},
+                                {type: "element", name: "duration", children: [{type: "text", text: "4"}]},
+                                {type: "element", name: "type", children: [{type: "text", text: "quarter"}]}
+                            ]};
+                            jsMe.appendChild(newNote);
+                            Xonomy.changed();
+                        }},
+                        {caption: "Remove measure", action: Xonomy.deleteElement}
+                    ]
+                },
+                "note": {
+                    menu: [
+                        {caption: "Remove note", action: Xonomy.deleteElement}
+                    ]
+                },
+                "pitch": {
+                    menu: [
+                        {caption: "Remove pitch", action: Xonomy.deleteElement}
+                    ]
+                },
+                "step": {
+                    menu: [
+                        {caption: "Remove step", action: Xonomy.deleteElement}
+                    ],
+                    value: {asker: "Xonomy.askString"}
+                },
+                "octave": {
+                    menu: [
+                        {caption: "Remove octave", action: Xonomy.deleteElement}
+                    ],
+                    value: {asker: "Xonomy.askString"}
+                },
+                "duration": {
+                    menu: [
+                        {caption: "Remove duration", action: Xonomy.deleteElement}
+                    ],
+                    value: {asker: "Xonomy.askString"}
+                },
+                "type": {
+                    menu: [
+                        {caption: "Remove type", action: Xonomy.deleteElement}
+                    ],
+                    value: {asker: "Xonomy.askString"}
+                }
+            }
+        };
+
+        function loadSimpleExample() {
+            var xml = "<root><person><name>John</name><age>25</age></person></root>";
+            var editor = document.getElementById("editor");
+            
+            // Set Xonomy language
+            Xonomy.lang = "en";
+            
+            // Render with Xonomy
+            Xonomy.render(xml, editor, simpleSpec);
+            
+            document.getElementById("output").innerHTML = "Simple example loaded! Click on element names to see the context menu.";
+        }
+
+        function loadCOBOLExample() {
+            var xml = `<COBOL_PROGRAM>
+    <IDENTIFICATION_DIVISION>
+        <PROGRAM_ID>HundredDoorsMachine</PROGRAM_ID>
+    </IDENTIFICATION_DIVISION>
+    <DATA_DIVISION>
+        <WORKING_STORAGE_SECTION>
+            <VARIABLE name="DoorCount" type="PIC" value="9(3)"/>
+            <VARIABLE name="CurrentDoor" type="PIC" value="9(3)"/>
+        </WORKING_STORAGE_SECTION>
+    </DATA_DIVISION>
+    <PROCEDURE_DIVISION>
+        <PERFORM_STATEMENT>PERFORM VARYING DoorCount FROM 1 BY 1 UNTIL DoorCount > 100</PERFORM_STATEMENT>
+    </PROCEDURE_DIVISION>
+</COBOL_PROGRAM>`;
+            var editor = document.getElementById("editor");
+            
+            // Set Xonomy language
+            Xonomy.lang = "en";
+            
+            // Render with Xonomy
+            Xonomy.render(xml, editor, cobolSpec);
+            
+            document.getElementById("output").innerHTML = "COBOL example loaded! Click on element names to see COBOL-specific context menus.";
+        }
+
+        function loadMusicXMLExample() {
+            var xml = `<score-partwise>
+    <part id="P1">
+        <measure number="1">
+            <note>
+                <pitch>
+                    <step>C</step>
+                    <octave>4</octave>
+                </pitch>
+                <duration>4</duration>
+                <type>quarter</type>
+            </note>
+            <note>
+                <pitch>
+                    <step>D</step>
+                    <octave>4</octave>
+                </pitch>
+                <duration>4</duration>
+                <type>quarter</type>
+            </note>
+        </measure>
+    </part>
+</score-partwise>`;
+            var editor = document.getElementById("editor");
+            
+            // Set Xonomy language
+            Xonomy.lang = "en";
+            
+            // Render with Xonomy
+            Xonomy.render(xml, editor, musicXMLSpec);
+            
+            document.getElementById("output").innerHTML = "MusicXML example loaded! Click on element names to see music-specific context menus.";
+        }
+
+        function getXML() {
+            try {
+                var xml = Xonomy.harvest();
+                document.getElementById("output").innerHTML = "<pre>" + xml + "</pre>";
+            } catch (error) {
+                document.getElementById("output").innerHTML = "Error: " + error.message;
+            }
+        }
+
+        function switchToNerdMode() {
+            Xonomy.mode = "nerd";
+            $(".xonomy").removeClass("laic").addClass("nerd");
+            document.getElementById("output").innerHTML = "Switched to Nerd Mode - Technical view with all XML details";
+            updateModeButtons();
+        }
+
+        function switchToLaicMode() {
+            Xonomy.mode = "laic";
+            $(".xonomy").removeClass("nerd").addClass("laic");
+            document.getElementById("output").innerHTML = "Switched to Laic Mode - User-friendly view";
+            updateModeButtons();
+        }
+
+        function updateModeButtons() {
+            if (Xonomy.mode === "nerd") {
+                document.getElementById("nerdBtn").style.background = "#007acc";
+                document.getElementById("nerdBtn").style.color = "white";
+                document.getElementById("laicBtn").style.background = "#f8f9fa";
+                document.getElementById("laicBtn").style.color = "#333";
+            } else {
+                document.getElementById("laicBtn").style.background = "#007acc";
+                document.getElementById("laicBtn").style.color = "white";
+                document.getElementById("nerdBtn").style.background = "#f8f9fa";
+                document.getElementById("nerdBtn").style.color = "#333";
+            }
+        }
+
+        // Initialize when page loads
+        $(document).ready(function() {
+            // Set default mode to nerd
+            Xonomy.mode = "nerd";
+            loadSimpleExample();
+            updateModeButtons();
+        });
+    </script>
+</body>
+</html>

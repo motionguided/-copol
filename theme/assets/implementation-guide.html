@@ -53,9 +53,7 @@
 │   ├── js_to_python_refactorer.py   # JS to Python conversion
 │   ├── cross_library_features.py     # Combined functionality
 │   └── requirements.txt
-├── data_files/                       # Local package manager (development)
-│   └── requirements.txt             # Package requirements list
-└── Data Files:                       # Anvil Data Files (production)
+└── Data Files:                       # Your package manager
     ├── gsap.min.js                  # Individual libraries
     ├── phaser.min.js
     ├── three.min.js
@@ -351,13 +349,6 @@ def analyze_all_libraries():
   
   <div class="technical-details">
     <h2>🔧 Technical Implementation Details</h2>
-    
-    <h3>Dual Data Files Strategy:</h3>
-    <ul>
-      <li><strong>Local data_files/:</strong> Development workspace with local copies for GitHub repo refactoring</li>
-      <li><strong>Anvil Data Files:</strong> Production CDN-like delivery, better caching, unlimited storage</li>
-      <li><strong>Future Uplink Integration:</strong> Seamless connection between local development and Anvil production</li>
-    </ul>
     
     <h3>Data Files vs Assets Directory:</h3>
     <ul>

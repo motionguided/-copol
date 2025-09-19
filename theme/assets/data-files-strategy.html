@@ -39,10 +39,16 @@
     <pre><code>_COPOL/
 ├── data_files/                       # Local development workspace
 │   ├── requirements.txt             # ✅ Tracked in git
+│   ├── package.json                  # ✅ Tracked in git (npm dependencies)
+│   ├── node_modules/                # ❌ Ignored by git (npm packages)
 │   ├── gsap.min.js                  # ❌ Ignored by git
 │   ├── phaser.min.js                # ❌ Ignored by git
 │   ├── three.min.js                 # ❌ Ignored by git
 │   ├── chart.min.js                 # ❌ Ignored by git
+│   ├── ComfyUI-master/              # ❌ Ignored by git (development repo)
+│   ├── qxmledit-master/             # ❌ Ignored by git (development repo)
+│   ├── turnjs4/                     # ❌ Ignored by git (development repo)
+│   ├── xonomy-tools-master/        # ❌ Ignored by git (development repo)
 │   └── custom-bundles/              # ❌ Ignored by git
 │       ├── gsap-threejs-bundle.js
 │       └── phaser-gsap-bundle.js
@@ -53,16 +59,18 @@
 └── .gitignore                       # ✅ Tracks requirements.txt only</code></pre>
     
     <h3>Git Configuration (.gitignore):</h3>
-    <pre><code># Data Files - ignore all contents except requirements.txt
+    <pre><code># Data Files - ignore all contents except requirements.txt and package.json
 data_files/*
-!data_files/requirements.txt</code></pre>
+!data_files/requirements.txt
+!data_files/package.json</code></pre>
     
     <h3>Benefits of This Approach:</h3>
     <ul>
-      <li>✅ <strong>GitHub Repo Clean:</strong> Only requirements.txt tracked, no large JS files</li>
+      <li>✅ <strong>GitHub Repo Clean:</strong> Only requirements.txt and package.json tracked, no large files</li>
       <li>✅ <strong>Local Development:</strong> Full access to all files during development</li>
       <li>✅ <strong>Easy Refactoring:</strong> Can work with multiple repos without conflicts</li>
       <li>✅ <strong>Production Ready:</strong> Clear separation between dev and prod files</li>
+      <li>✅ <strong>Development Focus:</strong> data_files/ serves as comprehensive development workspace</li>
     </ul>
   </div>
   
@@ -72,7 +80,9 @@ data_files/*
     <h3>Phase 1: Local Development (Current)</h3>
     <ol>
       <li><strong>Download Libraries:</strong> Place JavaScript libraries in `data_files/`</li>
-      <li><strong>Update Requirements:</strong> Add new packages to `requirements.txt`</li>
+      <li><strong>Install npm Packages:</strong> Use `npm install` for Node.js dependencies</li>
+      <li><strong>Clone Development Repos:</strong> Download full repositories for refactoring</li>
+      <li><strong>Update Requirements:</strong> Add new packages to `requirements.txt` and `package.json`</li>
       <li><strong>Develop Locally:</strong> Use local copies for testing and development</li>
       <li><strong>Refactor Repos:</strong> Work across multiple GitHub repositories</li>
       <li><strong>Test Integration:</strong> Verify functionality with local files</li>
@@ -104,6 +114,7 @@ data_files/*
       <li>✅ <strong>Version Tracking:</strong> Document which versions are needed</li>
       <li>✅ <strong>Git Integration:</strong> Tracked in git for team collaboration</li>
       <li>✅ <strong>Documentation:</strong> Clear list of dependencies for the project</li>
+      <li>✅ <strong>Development Focus:</strong> Supports comprehensive development workspace</li>
     </ul>
     
     <h3>Current Requirements:</h3>
@@ -126,10 +137,12 @@ runpod
     
     <h3>Adding New Requirements:</h3>
     <ol>
-      <li><strong>Download Library:</strong> Get the JavaScript library file</li>
+      <li><strong>Download Library:</strong> Get the JavaScript library file or clone repository</li>
       <li><strong>Place in data_files/:</strong> Add to local development folder</li>
+      <li><strong>Install npm packages:</strong> Use `npm install` for Node.js dependencies</li>
       <li><strong>Update requirements.txt:</strong> Add package name to the list</li>
-      <li><strong>Commit Changes:</strong> Only requirements.txt gets committed to git</li>
+      <li><strong>Update package.json:</strong> Track npm dependencies</li>
+      <li><strong>Commit Changes:</strong> Only requirements.txt and package.json get committed to git</li>
       <li><strong>Upload to Anvil:</strong> When ready for production</li>
     </ol>
   </div>
@@ -185,10 +198,11 @@ def get_library_url(self, library_name: str) -> str:
     
     <h3>Immediate Benefits:</h3>
     <ul>
-      <li>✅ <strong>GitHub Repo Efficiency:</strong> Clean repositories without large JS files</li>
+      <li>✅ <strong>GitHub Repo Efficiency:</strong> Clean repositories without large files</li>
       <li>✅ <strong>Local Development:</strong> Full access to all files during development</li>
       <li>✅ <strong>Multi-Repo Refactoring:</strong> Can work across multiple repositories</li>
       <li>✅ <strong>Version Control:</strong> Clear separation of tracked vs ignored files</li>
+      <li>✅ <strong>Development Workspace:</strong> Comprehensive development environment</li>
     </ul>
     
     <h3>Development Benefits:</h3>
@@ -222,6 +236,7 @@ def get_library_url(self, library_name: str) -> str:
     <h3>Next Development Steps:</h3>
     <ol>
       <li>📥 <strong>Download JavaScript Libraries:</strong> Get GSAP, Phaser, Three.js, Chart.js files</li>
+      <li>📦 <strong>Install npm Packages:</strong> Use npm for Node.js dependencies</li>
       <li>📁 <strong>Place in data_files/:</strong> Organize files in local development folder</li>
       <li>🔧 <strong>Update Library Manager:</strong> Modify wrapper functions for local testing</li>
       <li>🧪 <strong>Test Local Integration:</strong> Verify functionality with local files</li>
@@ -243,10 +258,11 @@ def get_library_url(self, library_name: str) -> str:
     
     <ul>
       <li>✅ <strong>Local Development:</strong> Full access to files for GitHub repo refactoring</li>
-      <li>✅ <strong>Clean Git Repos:</strong> Only requirements.txt tracked, no large files</li>
+      <li>✅ <strong>Clean Git Repos:</strong> Only requirements.txt and package.json tracked, no large files</li>
       <li>✅ <strong>Production Ready:</strong> Clear path to Anvil Data Files deployment</li>
       <li>✅ <strong>Future Proof:</strong> Prepared for uplink integration when ready</li>
       <li>✅ <strong>Flexible Workflow:</strong> Can work offline and across multiple repositories</li>
+      <li>✅ <strong>Development Focus:</strong> Comprehensive workspace for effective refactoring</li>
     </ul>
     
     <div class="highlight-box">
@@ -365,3 +381,5 @@ pre code {
   padding: 0;
 }
 </style>
+
+
